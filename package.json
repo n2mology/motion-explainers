@@ -1,6 +1,6 @@
 {
   "name": "motion-explainers",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Make animated explainers (click-by-click decks, and later canvases and scrolling guides) in the browser with a coding agent or by hand.",
   "license": "MIT",

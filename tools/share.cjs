@@ -13,7 +13,7 @@ const os = require('os');
 const path = require('path');
 const { resolveDeck, ensureVendor, serve, main, readArgs } = require('./lib/deck.cjs');
 const { launch, deckArgs } = require('./lib/browser.cjs');
-const { W, H, opener, where, settle } = require('./lib/walk.cjs');
+const { W, H, READY_MS, opener, where, settle } = require('./lib/walk.cjs');
 const { whereLines } = require('./lib/open.cjs');
 const { requireAssets } = require('./lib/assets.cjs');
 
@@ -161,7 +161,7 @@ main(async () => {
       watch(p, 'talk');
       const fileUrl = 'file:///' + copy.replace(/\\/g, '/').replace(/^\//, '');
       await p.goto(fileUrl + '?noauto');
-      await p.waitForFunction(() => window.__DECK_READY === true, null, { timeout: 30000 });
+      await p.waitForFunction(() => window.__DECK_READY === true, null, { timeout: READY_MS });
       await p.evaluate(() => document.fonts.ready);
       const seen = [];
       for (let guard = 0; guard < 500; guard++) {

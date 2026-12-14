@@ -18,7 +18,7 @@ main(async () => {
     page.on('pageerror', (e) => problems.push(e.message));
     page.on('console', (m) => { if (m.type() === 'error') problems.push(m.text()); });
     await page.goto(url + 'index.html?print-pdf');
-    await page.waitForFunction(() => window.__DECK_READY === true && document.querySelectorAll('.pdf-page').length > 0, null, { timeout: 30000 });
+    await page.waitForFunction(() => window.__DECK_READY === true && document.querySelectorAll('.pdf-page').length > 0, null, { timeout: 60000 }); // software 3D can be slow to start
     await page.waitForTimeout(1500); // canvases draw their final frame
     const pages = await page.evaluate(() => document.querySelectorAll('.pdf-page').length);
     const title = ((await page.title()) || path.basename(deck)).replace(/[\\/:*?"<>|]+/g, '-').trim();

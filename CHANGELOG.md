@@ -2,6 +2,11 @@
 
 One entry per tagged release, newest first. To update, see "Updating" in the README.
 
+## 1.0.1 (14 December 2026)
+
+- On a computer without a graphics card, `check`, `share`, `shot`, `fonts` and the site build no longer time out on a 3D showcase. Chrome then draws the scene in software, a frame or two a second, and GSAP's lag smoothing let each slow frame move a build on by only 33 ms, so a 3 s build took most of a minute. The tools now play builds in real time at any frame rate, and wait up to 60 s for a page to start and for a build to settle. A talk you watch live is unchanged.
+- The garden's picture on the site is its first stop, the purple coneflower (its `still` named a frame the garden no longer has).
+
 ## 1.0.0 (14 December 2026)
 
 - The flowering guide opens on its title and one plain line, without the format label and the summary sentences.
