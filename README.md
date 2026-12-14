@@ -6,9 +6,9 @@ Make **explainers that move**: talks and decks where each click builds the next 
 
 To see what you can make, open the examples on the [Motion Explainers site](https://n2mology.github.io/motion-explainers/). Each one was made with this starter and a coding agent, and it plays in your browser.
 
-![Four slides from the demo deck "Using AI for Science", in three different styles](docs/demo.jpg)
+![Three slides from the demo deck "Using AI for Science", in three styles, and a protein drawn in 3D from the "Let's recap on AI" showcase](docs/demo.jpg)
 
-*Slides from the demo deck "Using AI for Science", which comes with the starter.*
+*Three slides from the demo deck "Using AI for Science" and, bottom left, a protein drawn in 3D from the showcase "Let's recap on AI". Both come with the starter.*
 
 ## With your agent (the usual way)
 
