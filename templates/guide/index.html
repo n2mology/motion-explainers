@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A guide, one stop at a time</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="css/guide.css">
+</head>
+<body>
+<!--
+  The guide template that `npm run new <name> -- --format guide` copies: one scrolling page, read rather than presented.
+  Each <section> is a scene: a <div class="figure"> that stays in view, and a <div class="steps"> with one
+  <div class="stop"> of text per build step (the first stop is the arrival, step 0). Builds in the figure use the same
+  attributes as a deck: data-step / data-pop / data-draw / data-grow / data-count / data-dim / data-wipe / data-type =
+  the stop that reveals it. Ambient motion: data-loop. Custom scenes: data-anim + js/scenes.js.
+  The figure is SVG in a 900 x 900 box. Notes for whoever edits the guide: <aside class="notes">.
+-->
+<main class="guide">
+
+<!-- 1. Title -->
+<section>
+  <div class="figure">
+    <svg viewBox="0 0 900 900" role="img" aria-label="A page with a figure beside a column of text">
+      <rect x="150" y="90" width="600" height="720" rx="28" class="fill-paper" data-draw="0" data-dur="1"/>
+      <g data-step="0" data-delay="0.6">
+        <rect x="200" y="170" width="180" height="22" rx="11" class="fill-tint"/>
+        <rect x="200" y="214" width="150" height="22" rx="11" class="fill-tint"/>
+        <rect x="200" y="420" width="180" height="22" rx="11" class="fill-tint"/>
+        <rect x="200" y="464" width="120" height="22" rx="11" class="fill-tint"/>
+        <rect x="200" y="670" width="170" height="22" rx="11" class="fill-tint"/>
+      </g>
+      <g data-pop="0" data-delay="0.9">
+        <rect x="420" y="300" width="280" height="300" rx="18" class="fill-accent"/>
+        <circle cx="560" cy="420" r="50" fill="#fff" opacity="0.9"/>
+        <rect x="470" y="510" width="180" height="20" rx="10" fill="#fff" opacity="0.7"/>
+      </g>
+      <g data-step="0" data-delay="1.3"><g data-loop="float">
+        <path d="M450 850 v-40 M432 830 l18 20 18 -20" class="ink"/>
+      </g></g>
+    </svg>
+  </div>
+  <div class="steps">
+    <div class="stop">
+      <p class="kicker">Template · guide</p>
+      <h1>A guide, one stop at a time</h1>
+      <p class="lede">A scrolling page with a figure that builds as you read.</p>
+      <p class="hint">Scroll, or use the arrow keys to jump from stop to stop.</p>
+    </div>
+  </div>
+  <aside class="notes">The title section has one stop, so its figure simply arrives. Replace the text and the drawing with your own.</aside>
+</section>
+
+<!-- 2. Declarative builds, one per stop -->
+<section data-min="0.8,0.8,0.8,1">
+  <div class="figure">
+    <svg viewBox="0 0 900 900" role="img" aria-label="Schematic bar chart that gains one bar per stop">
+      <path d="M140 140 V720 H800" class="ink" data-draw="0"/>
+      <text x="140" y="110" class="fig-small" data-step="0" data-delay="0.4">Schematic, no data</text>
+      <rect x="200" y="470" width="140" height="250" rx="6" class="fill-tint" data-grow="1"/>
+      <rect x="390" y="350" width="140" height="370" rx="6" class="fill-accent" data-grow="2"/>
+      <rect x="580" y="230" width="140" height="490" rx="6" class="fill-accent-2" data-grow="3"/>
+      <text x="270" y="770" text-anchor="middle" class="fig-label" data-step="1">Stop 1</text>
+      <text x="460" y="770" text-anchor="middle" class="fig-label" data-step="2">Stop 2</text>
+      <text x="650" y="770" text-anchor="middle" class="fig-label" data-step="3">Stop 3</text>
+    </svg>
+  </div>
+  <div class="steps">
+    <div class="stop">
+      <p class="kicker">Builds</p>
+      <h2>Each stop is one build</h2>
+      <p>The figure stays put while the text scrolls past it. Each stop of text plays the figure's next build.</p>
+    </div>
+    <div class="stop"><p>A bar grows as this paragraph reaches the middle of the window. It is <code>data-grow="1"</code>: the first stop after the arrival.</p></div>
+    <div class="stop"><p>Scroll back up and the bar shrinks again. Every build runs both ways, at the speed you scroll.</p></div>
+    <div class="stop"><p>The attributes are the deck's: <code>data-step</code>, <code>data-pop</code>, <code>data-draw</code>, <code>data-grow</code> and the rest.</p></div>
+  </div>
+  <aside class="notes">Four stops: the arrival (axes) and three bars. The section needs one .stop per build step; the page reports a mismatch in the browser console, and the check fails on it.</aside>
+</section>
+
+<!-- 3. A custom scene (js/scenes.js) -->
+<section data-anim="rings" data-min="0.8,0.9,0.9,0.9">
+  <div class="figure">
+    <svg viewBox="0 0 900 900" role="img" aria-label="Three rings spreading from a pulsing dot">
+      <circle class="ring ink" cx="450" cy="450" r="140"/>
+      <circle class="ring ink" cx="450" cy="450" r="240"/>
+      <circle class="ring ink" cx="450" cy="450" r="340"/>
+      <g data-pop="0"><circle cx="450" cy="450" r="46" class="fill-accent" data-loop="pulse"/></g>
+      <text x="450" y="292" text-anchor="middle" class="fig-small" data-step="1">s1</text>
+      <text x="450" y="192" text-anchor="middle" class="fig-small" data-step="2">s2</text>
+      <text x="450" y="92" text-anchor="middle" class="fig-small" data-step="3">s3</text>
+    </svg>
+  </div>
+  <div class="steps">
+    <div class="stop">
+      <p class="kicker">Scenes</p>
+      <h2>Or write a scene of your own</h2>
+      <p>This one is in <code>js/scenes.js</code>. It makes its own timeline, and the guide scrubs it like any other.</p>
+    </div>
+    <div class="stop"><p>Each label in a scene's timeline (s1, s2, s3) is one stop on the page.</p></div>
+    <div class="stop"><p>The dot's pulse is ambient motion (<code>data-loop</code>). It runs while the section is in view.</p></div>
+    <div class="stop"><p>The same scene file would run in a deck, one click per ring.</p></div>
+  </div>
+  <aside class="notes">The rings scene uses DECK.auto and DECK.at, as deck scenes do. Keep ambient motion small in a guide: people read while it runs.</aside>
+</section>
+
+<!-- 4. Phones and print -->
+<section data-min="0.8,0.9">
+  <div class="figure">
+    <svg viewBox="0 0 900 900" role="img" aria-label="A laptop and a phone showing the same guide">
+      <g data-pop="0">
+        <rect x="90" y="250" width="520" height="330" rx="16" class="fill-paper"/>
+        <path d="M50 600 H650 L620 630 H80 Z" class="fill-paper"/>
+        <rect x="120" y="290" width="180" height="18" rx="9" class="fill-tint"/>
+        <rect x="120" y="326" width="140" height="18" rx="9" class="fill-tint"/>
+        <rect x="330" y="285" width="250" height="260" rx="10" class="fill-accent"/>
+      </g>
+      <g data-pop="1">
+        <rect x="660" y="300" width="190" height="380" rx="26" class="fill-paper"/>
+        <rect x="680" y="330" width="150" height="160" rx="8" class="fill-accent"/>
+        <rect x="680" y="520" width="130" height="16" rx="8" class="fill-tint"/>
+        <rect x="680" y="552" width="100" height="16" rx="8" class="fill-tint"/>
+      </g>
+      <text x="350" y="700" text-anchor="middle" class="fig-small" data-step="0">wide: side by side</text>
+      <text x="755" y="730" text-anchor="middle" class="fig-small" data-step="1">phone: on top</text>
+    </svg>
+  </div>
+  <div class="steps">
+    <div class="stop">
+      <p class="kicker">Reading anywhere</p>
+      <h2>Phones and paper</h2>
+      <p>On a wide screen the figure sits beside the text. Print it (<code>npm run pdf</code>) and each section is one page, every build finished.</p>
+    </div>
+    <div class="stop"><p>On a phone the figure sits on top and the text scrolls up under it.</p></div>
+  </div>
+  <aside class="notes">Try the page at phone width in the browser's device view. The print layout is in css/guide.css.</aside>
+</section>
+
+</main>
+<script src="vendor/gsap/gsap.min.js"></script>
+<script src="vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="engine/core.js"></script>
+<script src="engine/guide.js"></script>
+<script src="js/scenes.js"></script>
+<script>DECK.init();</script>
+</body>
+</html>

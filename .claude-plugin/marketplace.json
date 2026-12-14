@@ -1,0 +1,8 @@
+{
+  "name": "motion-explainers",
+  "owner": { "name": "motion-explainers" },
+  "description": "Make animated explainers in the browser with a coding agent: one plugin whose skill fetches the starter.",
+  "plugins": [
+    { "name": "motion-explainers", "source": "./plugin", "description": "Gets the motion-explainers starter into a folder you name, then hands over to its START.md." }
+  ]
+}

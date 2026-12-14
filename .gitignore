@@ -1,0 +1,74 @@
+# Allow-list: git tracks only the paths named below. Anything new at the top level stays
+# private until it is added here on purpose, so personal material is never picked up by accident.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/AGENTS.md
+!/CLAUDE.md
+!/LICENSE
+!/LICENSES/
+!/NOTICE.md
+!/CHANGELOG.md
+!/START.md
+!/skills/
+!/recipe/
+!/package.json
+!/package-lock.json
+!/engine/
+!/modules/
+!/fonts/
+!/templates/
+!/showcase/
+!/docs/
+!/styles/
+!/tools/
+!/projects/
+!/.claude-plugin/
+!/plugin/
+!/.github/
+
+# Your own projects live in projects/<name>/ and are never tracked (only the folder's README is).
+/projects/*
+!/projects/README.md
+
+# The templates and showcases get a copy of the engine and modules from engine/ and modules/ (by npm install and the tools); the copy isn't tracked.
+/templates/*/engine/
+/templates/*/modules/
+/showcase/*/engine/
+/showcase/*/modules/
+/tools/lib/engine-fixture/engine/
+/tools/lib/engine-fixture/modules/
+
+# Generated or downloaded, anywhere in the tree.
+node_modules/
+vendor/
+_check/
+_shots/
+_share/
+_upgrade-backup/
+*_shots/
+_refs/
+_compare/
+/site/
+stills/
+*.pdf
+*.mp4
+*.mov
+*.webm
+*.mkv
+
+# Local and personal settings, secrets and OS clutter.
+BUILD-LOG.md
+.scrub-terms.txt
+.env*
+CLAUDE.local.md
+AGENTS.override.md
+.claude/
+.codex/
+.venv/
+sources/
+style-proofs/
+.DS_Store
+Thumbs.db
+desktop.ini

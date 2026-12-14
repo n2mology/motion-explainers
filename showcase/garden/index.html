@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A Tennessee back-porch garden in a breeze. Click to look closer at each plant and animal, then see who visits whom, drawn on the garden.">
+<meta name="still" content="2:1">
+<title>A Tennessee garden, up close</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="css/canvas.css">
+</head>
+<body>
+<!--
+  The garden canvas (slice 7): a Tennessee back-porch garden in a breeze, as one frame of a canvas. The title sits over
+  the wide view. Each click inspects the next subject: it settles out of the wind, the camera eases in and the subject
+  swaps to its close-up detail. The last click goes back to the wide view and draws the sourced visits on it.
+  Drag turns, the wheel zooms.
+  ?pace=slow|mid|fast tries the ease-in speeds; ?q=low|mid|high forces a quality tier.
+-->
+<div class="canvas-view"><main class="canvas">
+
+<!-- The garden: its builds are the organic module's stops, then the sourced visits drawn on the wide view -->
+<section class="garden" data-x="1900" data-y="200" data-anim="garden">
+  <div class="stage3d"></div>
+  <div class="garden-title">
+    <h1 data-step="0" data-delay="0.4">A Tennessee garden in a breeze</h1>
+    <p class="hint" data-step="0" data-delay="0.9">Click or press <kbd>→</kbd> to look closer. Drag to turn, scroll to zoom.</p>
+  </div>
+  <aside class="notes">
+    A back-porch garden in Tennessee, in a light breeze. Everything in it is built in code: no photographs, no scanned
+    or sculpted models. Every plant and animal here occurs in Tennessee.
+    The garden: a planted border, a mown lawn, a purple coneflower with a bumble bee working its disc, a maypop and a
+    common milkweed with a zebra swallowtail on it, a fence lizard basking on the porch rail, and a tabby cat resting on the deck.
+    [click] The coneflower settles out of the wind and we ease in. At this distance it switches to its close-up detail:
+    the disc florets with their yellow pollen, the stiff orange-tipped chaff, the hairs on the stem.
+    [click] Closer on the bee: a worker, yellow on the thorax and the first segment of the abdomen, black behind. Every
+    half minute or so it leaves the coneflower for the maypop, works its nectar ring under the anthers and flies back.
+    [click] The maypop, Tennessee's state wildflower: five sepals and five petals, and over them the corona, threads
+    banded white toward the base and crimped at the tip; at the centre the stalk with five stamens and three styles.
+    Its flowers need cross-pollination, and bumble bees are among its pollinators. When the bee comes, it lands on the
+    corona and works round the stalk facing in, the anthers brushing its back, as carpenter bees are described doing.
+    [click] Common milkweed, native in Middle and East Tennessee and Shelby County: opposite leaves, and round, slightly hanging
+    umbels of small pink-mauve flowers, each with its lobes folded back and five paler hoods with short horns.
+    [click] A zebra swallowtail, Tennessee's state butterfly, takes nectar on the milkweed's top umbel: black bands on a
+    pale ground, a red stripe under the hindwing, long white-edged tails. At a flower it keeps beating its forewings with
+    the hindwings held open, as swallowtails do; the pattern is read from one museum specimen.
+    [click] An eastern fence lizard, a male, basks on the porch's top rail: keeled, pointed scales, faint wavy bands,
+    a male's blue patches low on the belly's sides (from above, only their edge shows), and push-ups, a few in a row,
+    every so often.
+    [click] A brown mackerel tabby rests in a loaf at the top of the porch step, paws and tail tucked: narrow dark
+    pencilings from the spine down the flanks, the "M" on the forehead, a ringed tail, gold eyes and a brick-red nose.
+    It breathes slowly, now and then narrows its eyes shut in a slow blink, and turns its ears toward sounds. Its sizes
+    are inferred, not taken from a source.
+    [click] Back to the whole garden, with who visits whom drawn on it, and only the visits a source describes.
+    Bumble bees collect pollen from the coneflower's disc (Oregon State Garden Ecology Lab). They come to the maypop
+    for nectar and pollen and are among its pollinators (Ozarkedge Wildflowers, Missouri Department of Conservation);
+    the large carpenter bee is named as the main one. Zebra swallowtails take nectar from common milkweed (Butterflies
+    and Moths of North America; the Tennessee Valley chapter of NABA lists it for Tennessee).
+    Anatomy and pairings follow the sources in SOURCES.md, with the date each was checked.
+  </aside>
+</section>
+
+</main></div>
+<script src="vendor/gsap/gsap.min.js"></script>
+<script src="vendor/three/three.js"></script>
+<script src="engine/core.js"></script>
+<script src="engine/canvas.js"></script>
+<script src="modules/organic/module.js"></script>
+<script src="modules/organic/layer.js"></script>
+<script src="modules/organic/look.js"></script>
+<script src="modules/organic/garden.js"></script>
+<script src="modules/organic/border.js"></script>
+<script src="modules/organic/coneflower.js"></script>
+<script src="modules/organic/bumblebee.js"></script>
+<script src="modules/organic/maypop.js"></script>
+<script src="modules/organic/milkweed.js"></script>
+<script src="modules/organic/swallowtail.js"></script>
+<script src="modules/organic/lizard.js"></script>
+<script src="modules/organic/cat.js"></script>
+<script src="js/scenes.js"></script>
+<script>DECK.init();</script>
+</body>
+</html>

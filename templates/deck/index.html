@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using AI for Science</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/reveal/reset.css">
+<link rel="stylesheet" href="vendor/reveal/reveal.css">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="css/deck.css">
+</head>
+<body>
+<!--
+  Using AI for Science: the demo deck and the template that `npm run new <name>` copies.
+  Three styles from styles/: Dimensional: Wireframe (class "wire"), Data Infographs: Editorial ("paper"),
+  Line: Spot Color ("spot"). Each slide is one <section> on a 1600 x 900 canvas; place things with left/top in px.
+  Builds: data-step / data-pop / data-draw / data-grow / data-count / data-dim / data-wipe / data-type = the click
+  number that reveals it (0 = on arrival). Ambient motion: data-loop. Custom scenes: data-anim + js/scenes.js.
+  Speaker notes: <aside class="notes"> (press S). Mark each click in the notes as [click].
+-->
+<div class="reveal"><div class="slides">
+
+<!-- 1. Title (Wireframe) -->
+<section class="wire" data-background-color="#02051a" data-anim="title">
+  <canvas class="world"></canvas><div class="fx"></div>
+  <div class="kicker-hud" data-type="0">A MOTION-DECK DEMO</div>
+  <h1 class="title" data-type="0" data-delay="0.5" data-dur="1.1">Using AI for Science</h1>
+  <p class="sub" data-step="0" data-delay="1.4">Where it helps, where it fails, and how to check it</p>
+  <aside class="notes">
+    The land is the space of everything we could test. It keeps moving until you click, so you can talk over it.
+    This deck shows off three styles from the starter's library and the click-by-click builds.
+  </aside>
+</section>
+
+<!-- 2. Science is a search (Wireframe, custom scene) -->
+<section class="wire" data-background-color="#02051a" data-anim="search" data-min="1.6,1.4,1.6,1.8,0.6">
+  <canvas class="world"></canvas><div class="fx"></div>
+  <h1 class="hd" data-type="0">Science is a search</h1>
+  <div class="tag" style="left:110px;top:200px" data-wipe="1">Every possible experiment</div>
+  <div class="tag amber" style="left:110px;top:280px" data-wipe="2">By hand: a few careful tries</div>
+  <div class="tag green" style="left:110px;top:360px" data-wipe="3">A model suggests where to look</div>
+  <div class="take" data-wipe="4">It points. You still dig.</div>
+  <aside class="notes">
+    The landscape is every experiment we could run. Height is how good the result would be.
+    [click] Name the space: far too big to try everything.
+    [click] By hand we try a few places, chosen with care and experience.
+    [click] A model trained on past results scores many places at once and steers us toward the high ground.
+    [click] But the model only points. The experiment still decides.
+  </aside>
+</section>
+
+<!-- 3. Four jobs (Spot Color) -->
+<section class="spot" data-background-color="#F5F8FA">
+  <h2 class="spot-h" data-step="0">Four jobs AI already does in research</h2>
+  <div class="cards">
+    <div class="card" data-pop="1">
+      <svg viewBox="0 0 200 160" class="icon">
+        <rect x="50" y="18" width="100" height="124" rx="10" class="fill-tint" data-draw="1"/>
+        <g class="ink-thin"><line x1="68" y1="48" x2="132" y2="48"/><line x1="68" y1="70" x2="132" y2="70"/><line x1="68" y1="92" x2="132" y2="92"/><line x1="68" y1="114" x2="112" y2="114"/></g>
+        <rect x="56" y="38" width="88" height="18" rx="6" class="scan" data-loop="float" data-loop-dur="1.4"/>
+      </svg>
+      <b>Read</b><span>the literature, fast</span>
+    </div>
+    <div class="card" data-pop="2">
+      <svg viewBox="0 0 200 160" class="icon">
+        <path d="M30 20 V140 H180" class="ink" data-draw="2"/>
+        <path d="M34 128 C70 120 90 96 112 70" class="line-main" data-draw="2" data-delay="0.3"/>
+        <path d="M112 70 C130 50 150 40 176 34" class="line-dash" data-loop="flow"/>
+      </svg>
+      <b>Predict</b><span>results before the lab</span>
+    </div>
+    <div class="card" data-pop="3">
+      <svg viewBox="0 0 200 160" class="icon">
+        <path d="M40 80 L120 34 M40 80 L120 80 M40 80 L120 126" class="ink" data-draw="3"/>
+        <circle cx="40" cy="80" r="12" class="fill-main"/>
+        <circle cx="132" cy="34" r="14" class="fill-tint"/><circle cx="132" cy="126" r="14" class="fill-tint"/>
+        <circle cx="132" cy="80" r="16" class="fill-accent" data-loop="pulse"/>
+      </svg>
+      <b>Propose</b><span>new ideas to test</span>
+    </div>
+    <div class="card" data-pop="4">
+      <svg viewBox="0 0 200 160" class="icon">
+        <path d="M82 18 H118 M88 18 V62 L52 134 Q48 144 60 144 H140 Q152 144 148 134 L112 62 V18" class="ink fill-paper" data-draw="4"/>
+        <path d="M66 112 H134 L146 136 Q148 142 140 142 H60 Q52 142 54 136 Z" class="fill-main"/>
+        <circle cx="86" cy="118" r="5" class="fill-paper" data-loop="float" data-loop-dur="1.1"/>
+        <circle cx="106" cy="104" r="4" class="fill-paper" data-loop="float" data-loop-dur="1.5" data-loop-delay="0.3"/>
+        <circle cx="120" cy="122" r="6" class="fill-paper" data-loop="float" data-loop-dur="1.3" data-loop-delay="0.6"/>
+      </svg>
+      <b>Run</b><span>experiments, round the clock</span>
+    </div>
+  </div>
+  <div class="spot-take" data-step="5">Each saves time. None replaces judgement.</div>
+  <aside class="notes">
+    Four jobs, one per click.
+    [click] Read: tools that search and summarise papers, so you start from what is known.
+    [click] Predict: a model learns from past measurements and estimates results you have not measured yet.
+    [click] Propose: it suggests candidates: molecules, materials, hypotheses. The orange one is the one worth testing.
+    [click] Run: lab robots carry out experiments around the clock, and the results feed back in.
+    [click] All four save time. None of them decides what is true.
+  </aside>
+</section>
+
+<!-- 4. Protein structures (Editorial, custom scene) -->
+<section class="paper" data-background-color="#FFF1E5" data-anim="fold" data-min="0.8,2.2,1.4,0.8">
+  <div class="kicker" data-step="0">A case where it worked</div>
+  <h2 class="ed-h" data-step="0">Protein shapes can now be predicted from the chain alone</h2>
+  <svg class="fold" viewBox="0 0 760 600"><g class="chain"></g></svg>
+  <div class="hero" data-step="2">
+    <div class="num"><span data-count="2" data-sep data-to="200">200</span> million+</div>
+    <div class="lab">predicted protein structures, free to download</div>
+  </div>
+  <p class="hand" data-step="3">Nobel Prize in Chemistry, 2024</p>
+  <p class="source" data-step="0">Sources: AlphaFold Protein Structure Database (2022 release); nobelprize.org (2024)</p>
+  <aside class="notes">
+    A protein is a chain of building blocks that folds into a shape, and the shape decides what it does.
+    Measuring one shape in the lab can take months or years.
+    [click] The chain folds. Prediction tools learned this from shapes that had already been measured.
+    [click] The AlphaFold Protein Structure Database released predictions for over 200 million proteins in 2022.
+    [click] The 2024 Nobel Prize in Chemistry went to David Baker for computational protein design, and to
+    Demis Hassabis and John Jumper for protein structure prediction.
+    Sources: alphafold.ebi.ac.uk; nobelprize.org/prizes/chemistry/2024.
+  </aside>
+</section>
+
+<!-- 5. The research loop (Spot Color, custom scene) -->
+<section class="spot green" data-background-color="#F5FAF6" data-anim="loop">
+  <h2 class="spot-h" data-step="0">The research loop</h2>
+  <svg class="loop" viewBox="0 0 1600 900">
+    <circle cx="800" cy="470" r="220" class="ring" data-draw="0" data-dur="1.2"/>
+    <g class="node" data-pop="1"><circle cx="800" cy="250" r="60" class="fill-main"/><text x="800" y="166">Question</text></g>
+    <g class="node" data-pop="2"><circle cx="1020" cy="470" r="60" class="fill-main"/><text x="1102" y="484" text-anchor="start">Experiment</text></g>
+    <g class="node" data-pop="3"><circle cx="800" cy="690" r="60" class="fill-main"/><text x="882" y="716" text-anchor="start">Data</text></g>
+    <g class="node" data-pop="4"><circle cx="580" cy="470" r="60" class="fill-main"/><text x="498" y="484" text-anchor="end">Model</text></g>
+    <g class="badge" data-pop="5"><rect x="596" y="600" width="96" height="52" rx="26" class="fill-accent"/><text x="644" y="636">AI</text></g>
+    <g class="badge" data-pop="5" data-delay="0.2"><rect x="596" y="288" width="96" height="52" rx="26" class="fill-accent"/><text x="644" y="324">AI</text></g>
+    <circle r="16" class="runner"/>
+  </svg>
+  <div class="spot-take" data-step="6">Faster loops. Same rules.</div>
+  <aside class="notes">
+    Research goes round a loop, and the dot keeps going round while you talk.
+    [click] A question. [click] An experiment to answer it. [click] Data from the experiment.
+    [click] A model that explains the data, which raises the next question.
+    [click] AI speeds up two steps: turning data into a model, and turning a model into the next question.
+    The dot goes faster from here.
+    [click] The loop is faster, but the rules of evidence do not change.
+  </aside>
+</section>
+
+<!-- 6. Where it goes wrong (Editorial chart) -->
+<section class="paper" data-background-color="#FFF1E5">
+  <div class="kicker" data-step="0">Where it goes wrong</div>
+  <h2 class="ed-h" data-step="0">Models are most confident where they know least</h2>
+  <svg class="chart" viewBox="0 0 1600 900">
+    <g class="grid"><line x1="200" y1="300" x2="1400" y2="300"/><line x1="200" y1="450" x2="1400" y2="450"/><line x1="200" y1="600" x2="1400" y2="600"/></g>
+    <rect x="200" y="240" width="560" height="510" class="seen" data-wipe="1"/>
+    <text x="220" y="285" class="seen-l" data-step="1">Data the model has seen</text>
+    <path d="M200 750 H1400 M200 750 V240" class="axis"/>
+    <text x="200" y="800" class="ax">Close to the training data</text><text x="1400" y="800" class="ax" text-anchor="end">Far from it</text>
+    <text x="180" y="250" class="ax" text-anchor="end">Error</text>
+    <path d="M200 690 C330 676 480 684 760 668" class="hl" data-draw="2"/>
+    <path d="M760 668 C930 650 1060 560 1170 430 S1330 270 1390 250" class="hl" data-draw="3" data-dur="1.4"/>
+    <g data-pop="3" data-delay="1.3"><circle cx="1390" cy="250" r="14" class="tip"/><circle cx="1390" cy="250" r="26" class="tip-ring" data-loop="pulse"/></g>
+  </svg>
+  <p class="hand" style="left:1170px;top:540px" data-step="3" data-delay="1.4">confident, and wrong</p>
+  <p class="source">Schematic, not measured data</p>
+  <aside class="notes">
+    A schematic, not a measurement: the shape is what matters.
+    [click] The shaded area is the kind of data the model was trained on.
+    [click] Inside it, errors stay small, which is why the model looks good in tests.
+    [click] Ask about something far from that data and the error climbs, but the model sounds just as sure.
+    Typical cases: new chemistry, a different instrument, another population.
+  </aside>
+</section>
+
+<!-- 7. Check it like any result (Editorial list) -->
+<section class="paper" data-background-color="#FFF1E5">
+  <div class="kicker" data-step="0">How to trust it</div>
+  <h2 class="ed-h" data-step="0">Check it like any other result</h2>
+  <svg class="underline" viewBox="0 0 700 30"><path d="M4 18 C150 6 420 26 696 10" class="hl-dash" data-loop="flow" data-loop-dur="1.6"/></svg>
+  <ol class="checks">
+    <li data-step="1"><svg viewBox="0 0 60 60"><path d="M10 32 L25 46 L52 12" class="tick" data-draw="1" data-delay="0.25"/></svg>Beat a simple baseline</li>
+    <li data-step="2"><svg viewBox="0 0 60 60"><path d="M10 32 L25 46 L52 12" class="tick" data-draw="2" data-delay="0.25"/></svg>Test on data it has never seen</li>
+    <li data-step="3"><svg viewBox="0 0 60 60"><path d="M10 32 L25 46 L52 12" class="tick" data-draw="3" data-delay="0.25"/></svg>Confirm the key result in the lab</li>
+    <li data-step="4"><svg viewBox="0 0 60 60"><path d="M10 32 L25 46 L52 12" class="tick" data-draw="4" data-delay="0.25"/></svg>Share the code and the data</li>
+  </ol>
+  <aside class="notes">
+    Four checks, one per click.
+    [click] Compare with the simplest method that could work. If the model barely beats it, say so.
+    [click] Keep some data back that the model never sees during training, and test on that.
+    [click] Confirm the result that matters with an experiment.
+    [click] Share code and data so others can repeat it.
+  </aside>
+</section>
+
+<!-- 8. What stays with you (Spot Color) -->
+<section class="spot warm" data-background-color="#FAF7F4">
+  <h2 class="spot-h" data-step="0">What stays with the scientist</h2>
+  <div class="tiles">
+    <div class="tile" data-pop="1"><div class="glyph" data-loop="float">?</div><b>The question</b><span>what is worth asking</span></div>
+    <div class="tile" data-pop="2"><div class="glyph" data-loop="float" data-loop-delay="0.4"><svg viewBox="0 0 100 100" role="img" aria-label="scales"><path d="M50 14v70M32 86h36M16 28h68M16 28 6 56M16 28l10 28M84 28 74 56M84 28l10 28M4 56q12 14 24 0zM72 56q12 14 24 0z"/></svg></div><b>The judgement</b><span>what counts as evidence</span></div>
+    <div class="tile" data-pop="3"><div class="glyph" data-loop="float" data-loop-delay="0.8"><svg viewBox="0 0 100 100" role="img" aria-label="tick"><path d="M20 52 42 74 82 28"/></svg></div><b>The responsibility</b><span>for what gets published</span></div>
+  </div>
+  <aside class="notes">
+    The tools change quickly. Three things do not move.
+    [click] Choosing the question. [click] Judging the evidence. [click] Owning the result.
+  </aside>
+</section>
+
+<!-- 9. Close (Wireframe) -->
+<section class="wire" data-background-color="#02051a" data-anim="close">
+  <canvas class="world"></canvas><div class="fx"></div>
+  <h1 class="hd" data-type="0">Ask better questions, faster</h1>
+  <div class="readout" style="left:110px;top:210px" data-wipe="1"><div class="lab">ON THE SUMMIT</div><div class="txt">a result you checked</div></div>
+  <aside class="notes">
+    Back to the landscape. The summit glows: a result someone found faster and then checked properly.
+    [click] That is the whole talk: faster questions, the same standard of proof.
+  </aside>
+</section>
+
+<!-- 10. Make your own (Wireframe HUD) -->
+<section class="wire" data-background-color="#02051a" data-anim="make">
+  <canvas class="world"></canvas><div class="fx"></div>
+  <h1 class="hd" data-type="0">Make your own</h1>
+  <div class="term" data-wipe="0" data-delay="0.6">
+    <div data-type="1">npm run new my-talk</div>
+    <div data-type="2">npm run dev my-talk</div>
+    <div data-type="3">npm run check my-talk</div>
+  </div>
+  <div class="take plainline" data-wipe="4">Or ask your agent: make me a motion deck about X</div>
+  <aside class="notes">
+    This deck is the template. [click] Copy it under a new name. [click] Open it in the browser while you edit.
+    [click] Test it: every build, back and forth, and fast clicking.
+    [click] Or open the folder in Claude Code or Codex and ask for a deck in plain words.
+  </aside>
+</section>
+
+</div></div>
+<script src="vendor/reveal/reveal.js"></script>
+<script src="vendor/reveal/plugin/notes/notes.js"></script>
+<script src="vendor/gsap/gsap.min.js"></script>
+<script src="engine/core.js"></script>
+<script src="engine/deck.js"></script>
+<script src="js/wire.js"></script>
+<script src="js/scenes.js"></script>
+<script>DECK.init();</script>
+</body>
+</html>

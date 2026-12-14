@@ -1,0 +1,8 @@
+/* The fonts that ship with the starter: SIL Open Font License 1.1 (each folder has its OFL.txt).
+ * Latin subset, variable weight. A deck links this file (vendor/fonts/fonts.css) and names the families in its CSS.
+ * Add a font: a folder with the .woff2 and its OFL.txt, one @font-face here, one line in INDEX.md. */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: block; src: url(inter/inter.woff2) format('woff2'); }
+@font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 200 900; font-display: block; src: url(source-serif-4/source-serif-4.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: block; src: url(jetbrains-mono/jetbrains-mono.woff2) format('woff2'); }
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 200 1000; font-display: block; src: url(nunito/nunito.woff2) format('woff2'); }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 400 700; font-display: block; src: url(caveat/caveat.woff2) format('woff2'); }

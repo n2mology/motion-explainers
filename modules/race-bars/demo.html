@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Module demo: race-bars</title>
+<link rel="stylesheet" href="../_demo/vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../_demo/demo.css">
+</head>
+<body>
+<div class="demo-stage"></div>
+<p class="demo-bar"><b>race-bars</b><span class="demo-step"></span><span>sample data</span><span>click or → for the next step, ← to go back</span></p>
+<script src="../_demo/vendor/gsap/gsap.min.js"></script>
+<script src="../../engine/core.js"></script>
+<script src="../_demo/host.js"></script>
+<script src="module.js"></script>
+<script>
+DEMO.run((el) => MODULES['race-bars'](el, {
+  lanes: [
+    { name: 'Lane A', color: '#ffd36b', values: [4, 6, 9, 10, 14, 21, 30, 44, 70, 61, 72, 110], cap: { value: 12 } },
+    { name: 'Lane B', color: '#7fb4ff', values: [1, 1, 2, 5, 7, 14, 14, 17, 26, 15, 10, 12], cap: { value: 16, high: 34 } },
+  ],
+  ticks: ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P9', 'P10', 'P11', 'P12'],
+  finish: 'goal',
+  legend: { bar: 'measured', cap: 'estimated' },
+  rowsTitle: 'value now, same scale',
+  rows: [
+    { label: 'Team 1', value: 220, month: 'Mar', lane: 'Lane A' }, { label: 'Team 2', value: 150, month: 'Jan', lane: 'Lane A' },
+    { label: 'Team 3', value: 48, month: 'Jul', lane: 'Lane B' }, { label: 'Team 4', value: 15, month: 'Feb', lane: 'Lane B' },
+  ],
+}));
+</script>
+</body>
+</html>

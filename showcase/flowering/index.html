@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A leaf reads the night, a clock-and-light coincidence makes CO, FT protein travels the phloem, and the tip switches to flowers. Each section is labelled settled, well supported or open.">
+<title>How a plant knows when to flower</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="css/guide.css">
+<link rel="stylesheet" href="css/flowering.css">
+</head>
+<body>
+<!--
+  A scrolling guide (made with `npm run new flowering -- --format guide`). Each <section> is a scene: a figure that stays in
+  view and one <div class="stop"> of text per build step. js/plant.js draws the same schematic plant into every
+  <g class="plant">; js/scenes.js holds the two custom scenes. Every fact is in SOURCES.md with its DOI.
+-->
+<main class="guide">
+
+<!-- 1. Title -->
+<section data-min="3">
+  <div class="figure">
+    <svg viewBox="0 0 900 900" role="img" aria-label="A schematic plant draws itself while the sun and moon pass over it">
+      <g class="plant" data-draw-at="0"></g>
+      <path d="M130 330 Q450 -50 770 330" class="ink-soft" stroke-dasharray="2 14" data-draw="0" data-delay="1.1" data-dur="1.2"/>
+      <g data-pop="0" data-delay="1.5"><g data-loop="pulse" data-dur="2.4">
+        <circle cx="150" cy="300" r="34" class="fill-day"/>
+        <path d="M150 248 v-14 M150 352 v14 M98 300 h-14 M202 300 h14 M113 263 l-10 -10 M187 337 l10 10 M113 337 l-10 10 M187 263 l10 -10" class="ink"/>
+      </g></g>
+      <g data-pop="0" data-delay="2">
+        <path d="M770 268 a34 34 0 1 0 22 58 a28 28 0 1 1 -22 -58 Z" class="fill-main"/>
+      </g>
+    </svg>
+  </div>
+  <div class="steps">
+    <div class="stop">
+      <h1>How a plant knows when to flower</h1>
+      <p class="lede">Many plants time their flowering by the length of the day.</p>
+      <p class="hint">Scroll, or use the arrow keys to go stop by stop.</p>
+    </div>
+  </div>
+  <aside class="notes">The plant is a schematic, loosely an Arabidopsis rosette with a flowering stem; the same drawing
+    (js/plant.js) runs through every section. "Day length" is shorthand here: sections 3 and 4 make it precise.</aside>
+</section>
+
+<!-- 2. The leaf senses -->
+<section data-anim="florigen" data-min="1.2,2,3.4">
+  <div class="figure">
+    <svg viewBox="0 0 900 900" role="img" aria-label="A plant whose leaf senses the season, a grafted partner that flowers too, and an unknown signal travelling from leaf to tip">
+      <g class="plant plant-a" transform="translate(-75 208) scale(0.7)" style="--k: 0.7"
+         data-key-at="0" data-flowers-at="1" data-phloem-at="2"></g>
+      <text x="190" y="395" text-anchor="end" class="fig-small" data-step="0" data-delay="0.4">tip</text>
+      <text x="330" y="800" text-anchor="middle" class="fig-small" data-step="0" data-delay="0.6">leaf</text>
+      <g data-pop="1"><g transform="translate(330 610)">
+        <circle r="22" class="fill-day"/>
+        <path d="M0 -34 v-10 M0 34 v10 M-34 0 h-10 M34 0 h10" class="ink"/>
+      </g></g>
+      <g data-step="1" data-delay="0.3">
+        <g class="plant plant-b" transform="translate(345 208) scale(0.7)" style="--k: 0.7"
+           data-flowers-at="1" data-flowers-delay="1.3"></g>
+      </g>
+      <path d="M412 690 C432 640 470 640 488 682" class="ink" data-draw="1" data-delay="0.7" data-dur="0.5"/>
+      <path d="M474 676 L488 682 L492 667" class="ink" data-step="1" data-delay="1.1"/>
+      <text x="450" y="625" text-anchor="middle" class="fig-small" data-step="1" data-delay="0.8">graft</text>
+      <g transform="translate(-75 208) scale(0.7)"><g class="parcel"><g data-step="2" data-delay="0.9">
+        <rect x="-28" y="-28" width="56" height="56" rx="14" class="pill" style="stroke-width: 4.3"/>
+        <text y="13" text-anchor="middle" class="pill-text parcel-q">?</text>
+      </g></g></g>
+    </svg>
+  </div>
+  <div class="steps">
+    <div class="stop">
+      <p class="kicker">1 · The leaf</p>
+      <h2>The leaf senses the season</h2>
+      <p>Flowers form at the growing tip of the shoot. But the season is sensed somewhere else: in the leaves.</p>
+      <p class="status">Settled</p>
+      <p class="sources">Source: Zeevaart 2006, <em>The Plant Cell</em> (review)</p>
+    </div>
+    <div class="stop">
+      <p>In the 1930s, plants flowered when only their leaves got the right light. Joined by a graft, a partner plant that never had that light flowered too.</p>
+      <p class="sources">Sources: Hamner &amp; Bonner 1938, <em>Botanical Gazette</em>; Zeevaart 2006</p>
+    </div>
+    <div class="stop">
+      <p>So a signal travels from the leaf to the tip. It was named florigen in 1936, and for about 70 years nobody knew what it was.</p>
+      <p class="sources">Source: Zeevaart 2006, "Florigen coming of age after 70 years"</p>
+    </div>
+  </div>
+  <aside class="notes">Stop 1 compresses the 1930s partial-exposure and graft experiments (Knott 1934 on spinach;
+    Hamner &amp; Bonner 1938 on cocklebur, whose abstract says the stimulus "is perceived by the leaves" and moves across
+    a contact between plants). Chailakhyan named florigen in 1936 (as cited in Zeevaart 2006). The originals of Knott
+    and Chailakhyan were not read, so the page gives no design details of their experiments.</aside>
+</section>
+
+<!-- 3. Night length counts -->
+<section data-anim="night" data-min="1.4,1.6,1.6">
+  <div class="figure">
+    <svg viewBox="0 0 900 900" role="img" aria-label="A 24-hour bar of day and night above a schematic plant; the plant flowers only when the night is long and unbroken">
+      <g data-step="0">
+        <rect class="bar-day fill-day" x="90" y="250" width="420" height="70"/>
+        <rect class="bar-night" x="510" y="250" width="300" height="70" fill="var(--ink)"/>
+        <text class="day-word fig-small" x="300" y="294" text-anchor="middle">day</text>
+        <text class="night-len fig-small" x="524" y="294" text-anchor="start" fill="#fff" style="fill: #fff">10 h night</text>
+      </g>
+      <g data-step="0" data-delay="0.5">
+        <path d="M570 240 V226 H810 V240" class="ink"/>
+        <text x="690" y="210" text-anchor="middle" class="fig-small">critical night: 8 h</text>
+      </g>
+      <g class="fig-small" text-anchor="middle" data-step="0">
+        <text x="90" y="360">0 h</text><text x="270" y="360">6</text><text x="450" y="360">12</text>
+        <text x="630" y="360">18</text><text x="810" y="360">24 h</text>
+        <text x="450" y="400">hours from dawn</text>
+      </g>
+      <g data-pop="2" data-delay="0.9">
+        <path transform="translate(705 252) scale(0.8) translate(-660 -285)" d="M660 260 L668 278 L688 279 L672 291 L678 310 L660 299 L642 310 L648 291 L632 279 L652 278 Z" fill="#fff" class="ink" style="fill: #fff"/>
+        <text x="705" y="400" text-anchor="middle" class="fig-label">flash</text>
+      </g>
+      <g class="plant" transform="translate(202.5 402) scale(0.55)" style="--k: 0.55" data-flowers-at="0" data-flowers-delay="0.6"></g>
+      <g class="chip-yes" data-step="0" data-delay="0.9">
+        <rect x="630" y="620" width="190" height="62" rx="31" class="pill"/>
+        <text x="725" y="662" text-anchor="middle" class="pill-text">flowers</text>
+      </g>
+      <g data-step="1" data-delay="1">
+        <rect x="610" y="620" width="230" height="62" rx="31" class="fill-main"/>
+        <text x="725" y="662" text-anchor="middle" class="pill-text" style="fill: var(--ink)">stays leafy</text>
+      </g>
+      <text x="450" y="860" text-anchor="middle" class="fig-small" data-step="0">Schematic</text>
+    </svg>
+  </div>
+  <div class="steps">
+    <div class="stop">
+      <p class="kicker">2 · The night</p>
+      <h2>Night length counts</h2>
+      <p>Cocklebur, a short-day plant, flowers when the unbroken night lasts longer than about 8 hours. "Short day" is loose: it flowers with up to about 15 hours of light.</p>
+      <p class="status">Settled</p>
+      <p class="sources">Source: Hamner &amp; Bonner 1938, <em>Botanical Gazette</em></p>
+    </div>
+    <div class="stop">
+      <p>Shorten the night below 8 hours and it stays leafy. What it measures is the dark, not the light.</p>
+      <p class="sources">Source: Hamner &amp; Bonner 1938, <em>Botanical Gazette</em></p>
+    </div>
+    <div class="stop">
+      <p>A brief flash of light in the middle of a long night also stops flowering. A light sensor, later named phytochrome, detects it.</p>
+      <p class="sources">Source: Borthwick, Hendricks &amp; Parker 1952, <em>PNAS</em></p>
+    </div>
+  </div>
+  <aside class="notes">Hamner &amp; Bonner (1938): cocklebur (Xanthium) flowered with photoperiods under 15 h and dark periods
+    over 8 h, and its response is "primarily a response to length of dark period". The bar's 14 h / 10 h and 17 h / 7 h are
+    illustrations on either side of those limits, not their protocol. Textbooks often give about 8.5-9 h
+    and 15.5 h for cocklebur; "about" covers both. Phytochrome is the sensor, not the timer (Song et al.
+    2015). In rice, 10 minutes of light in a 14-h night delays flowering through phytochrome B (Ishikawa et al. 2005).</aside>
+</section>
+
+<!-- 4. A clock and a coincidence -->
+<section data-anim="coincide" data-min="1.4,1.2,2,1">
+  <div class="figure">
+    <svg viewBox="0 0 900 900" role="img" aria-label="Schematic: a clock-timed CO curve over 24 hours, the light period of a short and a long day, and the CO protein that builds up where they overlap">
+      <text x="90" y="190" class="fig-small" data-step="0">Schematic</text>
+      <rect x="90" y="230" width="600" height="330" class="fill-night" data-step="0"/>
+      <g data-step="1">
+        <rect class="day fill-day" x="290" y="230" width="200" height="330"/>
+        <path class="overlap fill-accent"/>
+        <text x="390" y="270" text-anchor="middle" class="fig-small">light</text>
+      </g>
+      <text x="155" y="270" text-anchor="middle" class="fig-small" data-step="1">dark</text>
+      <path class="co-curve" fill="none" stroke="var(--main)" stroke-width="6" stroke-linecap="round" data-draw="0" data-delay="0.3" data-dur="1"/>
+      <text x="590" y="212" text-anchor="middle" class="fig-label" data-step="0" data-delay="0.9">CO</text>
+      <path d="M90 560 H690" class="ink" data-step="0"/>
+      <g class="fig-small" text-anchor="middle" data-step="0">
+        <text x="90" y="600">0 h</text><text x="240" y="600">6</text><text x="390" y="600">12</text>
+        <text x="540" y="600">18</text><text x="690" y="600">24 h</text>
+        <text x="390" y="645">time of day</text>
+      </g>
+      <g data-step="1">
+        <rect class="co-bar fill-accent" x="750" y="560" width="70" height="0"/>
+        <rect x="750" y="260" width="70" height="300" class="ink"/>
+        <text x="785" y="600" text-anchor="middle" class="fig-small">CO</text>
+        <text x="785" y="630" text-anchor="middle" class="fig-small">protein</text>
+      </g>
+      <g data-pop="3">
+        <path d="M785 650 V690 M771 678 L785 692 799 678" class="ink"/>
+        <rect x="705" y="705" width="160" height="62" rx="31" class="pill"/>
+        <text x="785" y="747" text-anchor="middle" class="pill-text">FT on</text>
+        <text x="785" y="805" text-anchor="middle" class="fig-small">in the leaf's</text>
+        <text x="785" y="835" text-anchor="middle" class="fig-small">phloem</text>
+      </g>
+    </svg>
+  </div>
+  <div class="steps">
+    <div class="stop">
+      <p class="kicker">3 · A clock</p>
+      <h2>A clock and a coincidence</h2>
+      <p><em>Arabidopsis</em> flowers sooner in long days. Its clock switches on a gene, <em>CONSTANS</em> (CO), late in the day, light or not.</p>
+      <p class="status">Well supported</p>
+      <p class="sources">Source: Suárez-López et al. 2001, <em>Nature</em></p>
+    </div>
+    <div class="stop">
+      <p>In a short day it is already dark when CO is made. In the dark the CO protein is broken down, so almost none builds up.</p>
+      <p class="sources">Source: Valverde et al. 2004, <em>Science</em></p>
+    </div>
+    <div class="stop">
+      <p>In a long day the light lasts into CO's peak, so the protein is kept and builds up. Clock and light have to coincide.</p>
+      <p class="sources">Source: Song et al. 2015, <em>Annual Review of Plant Biology</em></p>
+    </div>
+    <div class="stop">
+      <p>CO then switches on a second gene, <em>FT</em>, in the leaf's phloem, the tissue that carries sugars.</p>
+      <p class="sources">Source: An et al. 2004, <em>Development</em></p>
+    </div>
+  </div>
+  <aside class="notes">Schematic, not data. The curve stands for CO mRNA, whose clock-timed rise in the late afternoon is
+    simplified here as the same in short and long days (day length shapes it too: FKF1-GIGANTEA lifts CO in the
+    afternoon of long days; Suárez-López et al. 2001, Song et al. 2015); the bar is the overlap of that curve with the light period, as a share of the long
+    day's overlap. Real regulation has more layers (FKF1-GIGANTEA, COP1-SPA, phyB, HOS1; Song et al. 2015). Short day here
+    is 8 h of light, long day 16 h. FT is made in phloem companion cells (An et al. 2004).</aside>
+</section>
+
+<!-- 5. FT travels -->
+<section data-anim="ftflow" data-min="1.4,1.2,1.6">
+  <div class="figure">
+    <svg viewBox="0 0 900 900" role="img" aria-label="FT protein made in a leaf travels through the phloem to the shoot tip; a crossed-out mRNA strand marks the retracted claim">
+      <g class="plant" data-key-at="0" data-phloem-at="0"></g>
+      <g data-pop="0" data-delay="1">
+        <rect x="560" y="618" width="100" height="58" rx="29" class="pill"/>
+        <text x="610" y="658" text-anchor="middle" class="pill-text">FT</text>
+      </g>
+      <g class="dots" data-step="1">
+        <circle class="dot" r="10"/><circle class="dot" r="10"/><circle class="dot" r="10"/>
+        <circle class="dot" r="10"/><circle class="dot" r="10"/><circle class="dot" r="10"/>
+      </g>
+      <text x="520" y="340" class="fig-small" data-step="1" data-delay="0.5">to the tip</text>
+      <g data-step="2">
+        <text x="190" y="372" text-anchor="middle" class="fig-label">FT mRNA</text>
+        <path d="M115 420 q15 -22 30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="var(--main)" stroke-width="6" stroke-linecap="round"/>
+        <text x="190" y="490" text-anchor="middle" class="fig-small">retracted 2007</text>
+      </g>
+      <path d="M100 388 L280 452" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" data-draw="2" data-delay="0.6" data-dur="0.4"/>
+    </svg>
+  </div>
+  <div class="steps">
+    <div class="stop">
+      <p class="kicker">4 · The messenger</p>
+      <h2>FT travels to the tip</h2>
+      <p>The gene CO switches on makes FT, a small protein of about 175 amino acids, in the leaf's phloem.</p>
+      <p class="status">Well supported</p>
+      <p class="sources">Source: Kobayashi et al. 1999, <em>Science</em></p>
+    </div>
+    <div class="stop">
+      <p>FT protein moves through the phloem, up the stem to the growing tip. Four papers in 2007, in <em>Arabidopsis</em> and rice, showed it.</p>
+      <p class="sources">Sources: Corbesier et al. and Tamaki et al. (<em>Science</em>); Jaeger &amp; Wigge and Mathieu et al. (<em>Curr. Biol.</em>), all 2007</p>
+    </div>
+    <div class="stop">
+      <p>It is the protein that travels, not its message. A 2005 paper said FT mRNA moved; it was retracted in 2007.</p>
+      <p class="sources">Source: Huang et al. 2005, retracted in <em>Science</em> 316:367 (2007)</p>
+    </div>
+  </div>
+  <aside class="notes">FT is a small PEBP-family protein, about 175 amino acids (Kobayashi et al. 1999; Kardailsky et al.
+    1999). The four 2007 papers: Corbesier et al., Tamaki et al. (rice Hd3a), Jaeger &amp; Wigge, Mathieu et al. The
+    retraction (Science 316:367) is in the print issue of 20 April 2007, the month Corbesier and Tamaki appeared online;
+    those two are in print on 18 May 2007. No travel speed is shown: the circulating
+    "1.2-3.5 mm/h" figure comes from the retracted paper.</aside>
+</section>
+
+<!-- 6. The tip switches -->
+<section data-anim="tip" data-min="1.8,1.2,1.4">
+  <div class="figure">
+    <svg viewBox="0 0 900 900" role="img" aria-label="Close-up of a shoot tip: FT arrives and joins FD, flower genes switch on, and new buds form as flowers instead of leaves">
+      <path d="M250 700 V880 M650 700 V880" class="ink"/>
+      <path d="M200 700 C200 380 700 380 700 700 Z" class="fill-tint" style="stroke: var(--ink); stroke-width: 3"/>
+      <path d="M205 690 C150 650 120 640 100 650 C120 690 160 705 205 700 Z" class="fill-main"/>
+      <path d="M695 690 C750 650 780 640 800 650 C780 690 740 705 695 700 Z" class="fill-main"/>
+      <text x="150" y="760" text-anchor="middle" class="fig-small">leaf buds</text>
+      <text x="450" y="365" text-anchor="middle" class="fig-small">shoot tip</text>
+      <g>
+        <rect x="358" y="600" width="92" height="64" rx="20" class="fill-main"/>
+        <text x="404" y="643" text-anchor="middle" class="fig-label">FD</text>
+      </g>
+      <g class="ft-move">
+        <rect x="452" y="600" width="92" height="64" rx="32" class="pill"/>
+        <text x="498" y="644" text-anchor="middle" class="pill-text">FT</text>
+      </g>
+      <g data-pop="1">
+        <path d="M450 594 V566" class="ink"/>
+        <rect x="380" y="500" width="140" height="58" rx="12" fill="#fff" class="ink" style="fill: #fff"/>
+        <text x="450" y="540" text-anchor="middle" class="fig-label">AP1 on</text>
+      </g>
+      <g data-pop="2">
+        <circle cx="236" cy="520" r="15" class="pill"/><circle cx="214" cy="542" r="15" class="pill"/>
+        <circle cx="236" cy="564" r="15" class="pill"/><circle cx="258" cy="542" r="15" class="pill"/>
+        <circle cx="236" cy="542" r="8" fill="#fff" class="ink" style="fill: #fff"/>
+      </g>
+      <g data-pop="2" data-delay="0.3">
+        <circle cx="664" cy="520" r="15" class="pill"/><circle cx="642" cy="542" r="15" class="pill"/>
+        <circle cx="664" cy="564" r="15" class="pill"/><circle cx="686" cy="542" r="15" class="pill"/>
+        <circle cx="664" cy="542" r="8" fill="#fff" class="ink" style="fill: #fff"/>
+      </g>
+      <text x="780" y="470" text-anchor="middle" class="fig-small" data-step="2" data-delay="0.6">flower buds</text>
+    </svg>
+  </div>
+  <div class="steps">
+    <div class="stop">
+      <p class="kicker">5 · The tip</p>
+      <h2>The tip switches</h2>
+      <p>At the growing tip, FT meets a partner that is already waiting there, a protein called FD.</p>
+      <p class="status">Well supported</p>
+      <p class="sources">Source: Abe et al. 2005 and Wigge et al. 2005, <em>Science</em></p>
+    </div>
+    <div class="stop">
+      <p>Together FT and FD switch on flower genes, among them <em>APETALA1</em> (AP1).</p>
+      <p class="sources">Source: Wigge et al. 2005, <em>Science</em></p>
+    </div>
+    <div class="stop">
+      <p>With a second flower gene, <em>LEAFY</em>, the tip stops making leaves. Its new buds become flowers.</p>
+      <p class="sources">Source: Lee et al. 2008, <em>Plant Journal</em>; Torti et al. 2012, <em>Plant Cell</em></p>
+    </div>
+  </div>
+  <aside class="notes">FD is a bZIP transcription factor already expressed at the apex before induction (Abe et al. 2005;
+    Wigge et al. 2005). LEAFY is switched on through SOC1 with AGL24 (Lee et al. 2008); FT-FD activates AP1. The real
+    network is larger, and gibberellin also feeds into LEAFY and SOC1. In rice, Hd3a binds 14-3-3 receptors and then
+    OsFD1 (Taoka et al. 2011). Five long days committed a short-day-grown Arabidopsis tip to flowering (Torti et al. 2012).</aside>
+</section>
+
+<!-- 7. Still open -->
+<section data-min="1.2,1,1">
+  <div class="figure">
+    <svg viewBox="0 0 900 900" role="img" aria-label="The plant in flower with three question tags: is FT all of florigen, other signals, and brakes">
+      <g class="plant" data-flowers-at="0" data-phloem-at="0"></g>
+      <g data-pop="0" data-delay="0.6">
+        <rect x="70" y="510" width="270" height="62" rx="31" fill="#fff" class="ink" style="fill: #fff"/>
+        <text x="205" y="551" text-anchor="middle" class="fig-small" style="fill: var(--ink)">all of florigen?</text>
+      </g>
+      <g data-pop="1">
+        <rect x="530" y="200" width="250" height="62" rx="31" fill="#fff" class="ink" style="fill: #fff"/>
+        <text x="655" y="241" text-anchor="middle" class="fig-small" style="fill: var(--ink)">other signals?</text>
+      </g>
+      <g data-pop="2">
+        <rect x="610" y="600" width="200" height="62" rx="31" fill="#fff" class="ink" style="fill: #fff"/>
+        <text x="710" y="641" text-anchor="middle" class="fig-small" style="fill: var(--ink)">a brake?</text>
+      </g>
+    </svg>
+  </div>
+  <div class="steps">
+    <div class="stop">
+      <p class="kicker">6 · Still open</p>
+      <h2>What we don't know yet</h2>
+      <p>Is FT all of florigen? Probably the main part. It has not been shown in every plant, trees among them.</p>
+      <p class="status open">Open, or debated</p>
+      <p class="sources">Source: Zeevaart 2008, <em>Curr. Opin. Plant Biol.</em>; Putterill &amp; Varkonyi-Gasic 2016</p>
+    </div>
+    <div class="stop">
+      <p>Other signals may help: gibberellins in some grasses, and sugars at the tip.</p>
+      <p class="sources">Source: King &amp; Evans 2003, <em>Annu. Rev. Plant Biol.</em>; Wahl et al. 2013, <em>Science</em></p>
+    </div>
+    <div class="stop">
+      <p>Some plants also send a brake. In the wrong season, chrysanthemum leaves make an "antiflorigen" that works against FT at the tip.</p>
+      <p class="sources">Source: Higuchi et al. 2013, <em>PNAS</em></p>
+    </div>
+  </div>
+  <aside class="notes">Zeevaart (2008) called FT "the main, if not the only" component; FT-driven graft-transmitted
+    flowering has not been shown in trees. Gibberellins: GA5 and GA6 in the grass Lolium temulentum (King &amp; Evans 2003);
+    in Arabidopsis GA acts through LEAFY and SOC1, not FT. Sugars: trehalose-6-phosphate signalling (Wahl et al. 2013),
+    not shown to be mobile. Antiflorigen: chrysanthemum CsAFT antagonises FT through FD (Higuchi et al. 2013).</aside>
+</section>
+
+<!-- 8. Sources -->
+<section data-min="2.6">
+  <div class="figure">
+    <svg viewBox="0 0 900 900" role="img" aria-label="The schematic plant, now in flower">
+      <g class="plant" data-draw-at="0" data-flowers-at="0" data-flowers-delay="1.8"></g>
+    </svg>
+  </div>
+  <div class="steps">
+    <div class="stop">
+      <p class="kicker">Sources</p>
+      <h2>Where this comes from</h2>
+      <ul class="reflist">
+        <li>Taiz et al. 2023, <em>Plant Physiology and Development</em>, 7th ed. (textbook)</li>
+        <li>Song et al. 2015, <em>Annu. Rev. Plant Biol.</em> 66:441 (review)</li>
+        <li>Turck, Fornara &amp; Coupland 2008, <em>Annu. Rev. Plant Biol.</em> 59:573 (review)</li>
+        <li>Andrés &amp; Coupland 2012, <em>Nat. Rev. Genet.</em> 13:627 (review)</li>
+        <li>Zeevaart 2006, <em>The Plant Cell</em> 18:1783 (history)</li>
+      </ul>
+      <p class="sources">Every fact on this page, with its DOI, is in SOURCES.md. Text and drawings: CC BY 4.0.</p>
+    </div>
+  </div>
+  <aside class="notes">The textbook and reviews come first; SOURCES.md lists every primary paper cited on the page, with
+    DOIs checked in CrossRef. The drawings are schematics made for this guide.</aside>
+</section>
+
+</main>
+<script src="vendor/gsap/gsap.min.js"></script>
+<script src="vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="engine/core.js"></script>
+<script src="engine/guide.js"></script>
+<script src="js/plant.js"></script>
+<script src="js/scenes.js"></script>
+<script>DECK.init();</script>
+</body>
+</html>

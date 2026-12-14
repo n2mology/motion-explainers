@@ -1,0 +1,63 @@
+/* How a plant knows when to flower: the Line: Spot Color look in a plant green, on top of css/guide.css.
+   One rounded family (Nunito) everywhere, flat fills, ink drawn in 3px round strokes. */
+:root {
+  --round: Nunito, "Arial Rounded MT", system-ui, sans-serif;
+  --serif: var(--round);
+  --sans: var(--round);
+  --paper: #F5FAF6;
+  --ink: #1E3326;
+  --main: #5BC489;
+  --tint: #CCEEDA;
+  --accent: #E2638F;
+  --neutral: #E3E8E5;
+  --muted: #4A5E51;
+  --rule: #D5E2D9;
+  --accent-2: var(--accent);
+}
+body { font-family: var(--round); }
+.kicker { color: #2E8A57; }
+.guide h1, .guide h2 { font-family: var(--round); font-weight: 800; }
+.guide em { font-style: italic; }
+.guide .status { align-self: flex-start; width: fit-content; font: 700 22px/1 var(--round); padding: 9px 16px; border-radius: 20px;
+  background: var(--tint); color: var(--ink); }
+.guide .status.open { background: #F7D5E1; }
+.guide .sources { font-family: var(--round); }
+
+/* Figure parts */
+.fig-label { font-family: var(--round); font-weight: 700; }
+.fig-small { font-family: var(--round); font-weight: 600; }
+.fill-main { fill: var(--main); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.fill-accent { fill: var(--accent); }
+.fill-tint { fill: var(--tint); }
+.fill-night { fill: var(--ink); fill-opacity: 0.13; }
+.fill-day { fill: #fff; stroke: var(--ink); stroke-width: 3; }
+.pill { fill: var(--accent); stroke: var(--ink); stroke-width: 3; }
+.pill-text { font: 800 30px var(--round); fill: #fff; }
+.parcel-q { font-size: 38px; } /* inside the plant's 0.7 scale */
+
+/* The schematic plant (js/plant.js). A scaled plant sets --k (its scale) so its strokes stay 3px on screen. */
+.plant { --sw: calc(3px / var(--k, 1)); }
+.plant path, .plant circle { stroke: var(--ink); stroke-width: var(--sw); stroke-linecap: round; stroke-linejoin: round; }
+.plant .stem, .plant .petiole, .plant .pedicel { fill: none; }
+.plant .leaf { fill: var(--tint); }
+.plant .leaf-key { fill: var(--main); }
+.plant .rib { fill: none; stroke: #7FA68D; stroke-width: calc(var(--sw) * 0.67); }
+.plant .tip { fill: var(--main); }
+.plant .petal { fill: var(--accent); stroke-width: calc(var(--sw) * 0.67); }
+.plant .centre { fill: #fff; stroke-width: calc(var(--sw) * 0.67); }
+.plant .phloem { fill: none; stroke: var(--accent); stroke-width: calc(var(--sw) * 2); }
+
+@media (max-width: 820px) {
+  .guide .status { font-size: 15px; padding: 6px 11px; }
+  /* The 900-unit figure draws at about 0.41 on a phone: larger label sizes keep its words at about 12px or more. */
+  .fig-small { font-size: 30px; }
+  .fig-label, .pill-text { font-size: 32px; }
+  .parcel-q { font-size: 44px; }
+}
+
+/* Section 5's FT dots and section 8's source list */
+.dot { fill: var(--accent); stroke: var(--ink); stroke-width: 3; }
+.guide .reflist { font: 400 22px/1.4 var(--round); color: var(--muted); padding-left: 1.1em; }
+.guide .reflist li { margin-bottom: 0.35em; }
+/* Print: the four-stop sections need a little less space between stops to fit one 900px page. */
+.guide-print .guide .steps { gap: 12px; }

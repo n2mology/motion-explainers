@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Module demo: timelapse</title>
+<link rel="stylesheet" href="../_demo/vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../_demo/demo.css">
+</head>
+<body>
+<div class="demo-stage"></div>
+<p class="demo-bar"><b>timelapse</b><span class="demo-step"></span><span>sample data</span><span>click or → for the next step, ← to go back</span></p>
+<script src="../_demo/vendor/gsap/gsap.min.js"></script>
+<script src="../../engine/core.js"></script>
+<script src="../_demo/host.js"></script>
+<script src="module.js"></script>
+<script>
+DEMO.run((el) => MODULES.timelapse(el, {
+  years: [2000, 2030],
+  seasons: [
+    { from: 2000, to: 2008, kind: 'summer', label: 'Summer: early promise' },
+    { from: 2008, to: 2016, kind: 'winter', label: 'Winter: money dries up' },
+    { from: 2016, to: 2022, kind: 'thaw', label: 'Thaw: a slow return' },
+    { from: 2022, to: 2030, kind: 'spring', label: 'Spring: things grow' },
+  ],
+  curves: [
+    { label: 'Interest', colour: '#f8b737',
+      points: [[2000, 40], [2004, 85], [2007, 92], [2010, 30], [2015, 24], [2019, 45], [2024, 80], [2030, 90]] },
+    { label: 'Steady work', colour: '#8fd3ff',
+      points: [[2000, 12], [2008, 20], [2016, 30], [2022, 42], [2030, 58]] },
+  ],
+  events: [
+    { year: 2002, label: 'First result' },
+    { year: 2005, label: 'Big promise' },
+    { year: 2009, label: 'Funding cut' },
+    { year: 2012, label: 'New method', curve: 1 },
+    { year: 2014, label: 'Quiet progress', curve: 1 },
+    { year: 2018, label: 'Better tools', curve: 1 },
+    { year: 2025, label: 'Wide use' },
+  ],
+  roots: [{ year: 2020, label: 'Tools' }, { year: 2023.5, label: 'People' }],
+  steps: [{ to: 2008 }, { to: 2016 }, { to: 2022 }, { to: 2030 }],
+}));
+</script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A 15-minute history of AI for scientists, from the 1943 neuron to today&#39;s agents, with a vocabulary globe to explore.">
+<title>Let's recap on AI</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/reveal/reset.css">
+<link rel="stylesheet" href="vendor/reveal/reveal.css">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="css/recap.css">
+</head>
+<body>
+<!--
+  "Let's recap on AI": a showcase of the starter, a presenter-led talk for scientists who already use AI daily.
+  About 15 minutes of fixed slides, plus the open-ended vocabulary explorer (slide 12), which runs as long as the
+  discussion does. Style: Explainer: Marker Schematic. Each scene plays as one cascade when it arrives, then holds
+  with a small loop; a click moves on, and a few scenes have one break. On slide 12 a click selects a word and the
+  arrow keys move on. Product names appear as text, never as logos. Sources and credits: SOURCES.md.
+-->
+<div class="reveal"><div class="slides">
+
+<!-- ============ ACT I: HOW WE GOT HERE ============ -->
+
+<!-- 1 · opening · 0:40, one break -->
+<section data-anim="opening" data-min="2.6,4.8" data-background-color="#0A0A0A">
+  <div class="nodes"></div>
+  <h1 class="mh wide optitle" style="top:390px;font-size:120px;line-height:1" data-type="0" data-delay=".6" data-dur="1">Let's recap on AI</h1>
+  <div class="chatbar" style="top:700px" data-step="0" data-delay="1.6"><span class="cb-txt"></span><span class="cb-caret" data-loop="blink" data-loop-dur=".5">|</span><span class="cb-send">↑</span></div>
+  <div class="brainbox"></div>
+  <aside class="notes">
+    About 0:40. Questions like the ones you typed this week keep arriving; each one lights up part of the network.
+    Let a few go by. [click] Everything fires at once, and the lights gather into a brain: where the story starts.
+    The questions are ours, written for this talk.
+  </aside>
+</section>
+
+<!-- 2 · 1943 · 0:50 -->
+<section data-year="1943" data-year-from="1940" data-anim="neuron" data-min="6" data-background-color="#0A0A0A">
+  <div class="brainbox"></div>
+  <svg class="nn43" viewBox="0 0 1600 900"></svg>
+  <div class="expl" style="left:1060px;top:140px;width:480px" data-step="0" data-delay="3.2">A neuron written as logic. Its inputs are on or off; when enough of them are on, it switches on. Every network in this talk is built from units like it.</div>
+  <div class="card" style="left:1080px;top:520px;width:440px;transform:rotate(-1.5deg)" data-step="0" data-delay="4">A LOGICAL CALCULUS OF THE IDEAS IMMANENT IN NERVOUS ACTIVITY.<br><br>W. S. McCulloch &amp; W. Pitts</div>
+  <aside class="notes">
+    About 0:50. The brain is a network of neurons; McCulloch and Pitts (1943) wrote one neuron as a logic unit: inputs that are on or off,
+    and the unit fires when enough are on (here, at least two). The loop shows it: one input on, nothing; two on, it fires.
+    That unit, with adjustable weights added later, is the seed of every network in this talk. Source: SOURCES.md #1943.
+  </aside>
+</section>
+
+<!-- 3 · 1958 · 1:00, one break -->
+<section data-year="1956" data-year-to="1958" data-year-step="1" data-year-at="0" data-year-from="1943" data-anim="perceptron" data-min="3,13" data-background-color="#0A0A0A">
+  <div class="sub mk" data-step="0" data-delay=".3">a machine learns to draw a line</div>
+  <div class="tele" style="left:80px;top:220px;width:640px;text-align:center" data-wipe="0" data-delay=".6" data-dur="1">1956: A SUMMER WORKSHOP ON<br>"ARTIFICIAL INTELLIGENCE"</div>
+  <div class="expl" style="left:80px;top:380px;width:700px;font-size:42px;line-height:1.36" data-step="1">A point on the wrong side of the line, or right on it, is a mistake. It is circled in red, and the line tilts and shifts a little toward it. Then the next point is checked, and so on, until no point is on the wrong side.</div>
+  <svg class="pc" viewBox="0 0 1600 900"></svg>
+  <aside class="notes">
+    About 1:00. The rail stops at 1956 for the card: the Dartmouth summer workshop names the field. [click] It rolls on to 1958: Rosenblatt's perceptron.
+    Arrival: two kinds of points and a line in the wrong place. [click] (break) Each correction is the real perceptron rule
+    (w ← w + rate × label × point), run live on these points: 14 corrections and the line separates them. A point that sits right on the line also counts as a mistake (a small margin), so the final line leaves clear space.
+    The points are generated for the slide. Sources: SOURCES.md #1956, #1958.
+  </aside>
+</section>
+
+<!-- 4 · 1966 · 1:10, one break -->
+<section data-year="1966" data-year-from="1958" data-anim="eliza" data-min="19,16" data-background-color="#0A0A0A">
+  <div class="sub mk" data-step="0" data-delay=".3">a program that talks back</div>
+  <div class="mk kick2" data-step="0" data-delay=".5">ELIZA, at MIT</div>
+  <div class="tele tele4" style="left:80px;top:250px;width:700px;height:560px" data-step="0" data-delay=".6"><div class="strip">
+    <span class="ln2 u">Men are all alike.</span>
+    <span class="ln2">IN WHAT WAY</span>
+    <span class="ln2 u">They're always bugging us about something or other.</span>
+    <span class="ln2">CAN YOU THINK OF A SPECIFIC EXAMPLE</span>
+    <span class="ln2 u">Well, my boyfriend made me come here.</span>
+    <span class="ln2">YOUR BOYFRIEND MADE YOU COME HERE</span>
+    <span class="ln2 u">He says I'm depressed much of the time.</span>
+    <span class="ln2">I AM SORRY TO HEAR YOU ARE DEPRESSED</span>
+    <span class="ln2 u">It's true. I am unhappy.</span>
+    <span class="ln2">DO YOU THINK COMING HERE WILL HELP YOU NOT TO BE UNHAPPY</span>
+    <span class="ln2 u">I need some help, that much seems certain.</span>
+    <span class="ln2">WHAT WOULD IT MEAN TO YOU IF YOU GOT SOME HELP</span>
+  </div></div>
+  <svg class="el" viewBox="0 0 1600 900"></svg>
+  <aside class="notes">
+    About 1:10. ELIZA (Weizenbaum, 1966) ran on MIT's time-shared computer; people typed to it from terminals.
+    The exchange on the left is from Weizenbaum's 1966 paper. On the right, how it built the boyfriend reply: it spots a key word,
+    swaps the pronouns, and drops the rest of the sentence into a reply template. [click] (break) The conversation goes on, in the paper's own words.
+    No understanding anywhere in the loop, and people still confided in it. Source: SOURCES.md #1966.
+  </aside>
+</section>
+
+<!-- 5 · 1966-95 · 1:20, three clicks -->
+<section data-year="1966" data-year-from="1966" data-anim="rules" data-min="14,14,15,13,12" data-background-color="#0A0A0A">
+  <div class="timelapse"></div>
+  <aside class="notes">
+    About 1:10, and it plays by itself: five seasons, 1966 to 1995, each following on (about 68 s in all). A click skips ahead to the next season; the arrow back steps back (and stops the auto-play).
+    Schematic: the orange line is hype and funding, a sketch of the mood, not a measurement. The white line is research; each milestone rides in on a card as its year arrives and settles as a stone on its line.
+    Summer: the late 1960s, ELIZA and big promises. Winter: 1973, the Lighthill Report to the UK Science Research Council is scathing, funding is cut in the UK and in the US.
+    Underneath, the work goes on: automatic differentiation (Linnainmaa 1970) and backprop first described (Werbos's thesis, 1974); the neocognitron (Fukushima, 1980).
+    A short boom in expert systems, then in 1987 the market for dedicated AI computers collapses and the second winter starts. Underneath: the Hopfield network (1982),
+    backprop published (Rumelhart, Hinton and Williams, 1986), a convolutional network reading handwritten digits (LeCun et al., 1989), support vector machines (Boser, Guyon and Vapnik, 1992).
+    The thaw: what changed was underneath. Cheap compute and large datasets, the roots that grew through the winters, made the old maths work, and real capability lifts out of the research line.
+    Sources: SOURCES.md #winters.
+  </aside>
+</section>
+
+<!-- 6 · 1986 · 0:50 -->
+<section data-year="1986" data-year-from="1995" data-anim="backprop" data-min="12.5" data-background-color="#0A0A0A">
+  <div class="sub mk" data-step="0" data-delay=".3">hidden layers learn from their errors</div>
+  <svg class="bp" viewBox="0 0 1600 900"></svg>
+  <div class="expl" style="left:900px;top:790px;width:660px;font-size:26px" data-step="0" data-delay="3.4"><span class="a"><svg class="sym" viewBox="0 0 24 24"><path d="M3 12h17M14 6l6 6-6 6"/></svg></span> a guess goes forward &nbsp; <span style="color:var(--red)"><svg class="sym" viewBox="0 0 24 24"><path d="M21 12H4M10 6l-6 6 6 6"/></svg></span> the error comes back</div>
+  <aside class="notes">
+    About 0:50. Backpropagation (Rumelhart, Hinton and Williams, 1986): the network makes a guess (amber, forward), compares it with the answer,
+    and sends the error back (red) to adjust every connection a little. On the right, what the network draws: its boundary starts as a straight line,
+    which can't separate a cluster from the points around it, and bends a little more each round until it encloses the cluster.
+    Ecology version: a species distribution model learning where a species occurs. The points are generated for the slide. Source: SOURCES.md #1986.
+  </aside>
+</section>
+
+<!-- 7 · 1998 · 0:40 -->
+<section data-year="1998" data-year-from="1986" data-anim="lenet" data-min="6" data-background-color="#0A0A0A">
+  <div class="sub mk" data-step="0" data-delay=".3">networks learn to read handwriting</div>
+  <div class="mk kick2" data-step="0" data-delay=".5">Yann LeCun's LeNet-5, a convolutional network that read millions of handwritten cheques</div>
+  <svg class="ln98" viewBox="0 0 1600 900"></svg>
+  <aside class="notes">
+    About 0:40. LeNet-5 (LeCun, Bottou, Bengio and Haffner, 1998): a convolutional network reads handwritten digits. Built into NCR's systems, it read millions of cheques a month in US banks (the paper's own figure). Early layers respond to strokes,
+    later ones to shapes, and the last one scores each digit. The same layered idea, much deeper, runs today's image and language models.
+    Source: SOURCES.md #1998.
+  </aside>
+</section>
+
+<!-- 8 · 2012 · 0:40 -->
+<section data-year="2012" data-year-from="1998" data-anim="deep" data-min="9.4" data-background-color="#0A0A0A">
+  <div class="sub mk" data-step="0" data-delay=".3">deeper networks, trained on graphics chips</div>
+  <svg class="dp" viewBox="0 0 1600 900"></svg>
+  <aside class="notes">
+    About 0:40. AlexNet (Krizhevsky, Sutskever and Hinton, 2012), trained on two graphics cards, won the ImageNet challenge with a top-5 test error
+    of 15.3% against 26.2% for the next entry; lower is better. Early layers pick up edges, later ones parts and whole objects. The photo is CC0 (Leroy Skalstad, Pixabay); the layer icons are a sketch. Source: SOURCES.md #2012.
+  </aside>
+</section>
+
+<!-- 9 · 2016 · 1:40, two breaks -->
+<section data-year="2016" data-year-from="2012" data-anim="go" data-min="6.4,9.4,10.4" data-background-color="#0A0A0A">
+  <div class="mk go-head">Game 2 · Seoul, 10 March</div>
+  <div class="go-side" style="left:120px"><div class="go-who"><svg viewBox="0 0 60 60" class="go-chip"><rect x="12" y="12" width="36" height="36" rx="4"/><path d="M20 4v8M30 4v8M40 4v8M20 48v8M30 48v8M40 48v8M4 20h8M4 30h8M4 40h8M48 20h8M48 30h8M48 40h8"/></svg></div><div class="go-name mk"><i class="go-st go-stb"></i>AlphaGo</div><div class="go-sl"></div></div>
+  <div class="go-side" style="left:1180px"><div class="go-who"><svg viewBox="0 0 60 60" class="go-me"><circle cx="30" cy="20" r="11"/><path d="M8 56c2-14 12-20 22-20s20 6 22 20"/></svg></div><div class="go-name mk"><i class="go-st go-stw"></i>Lee Sedol</div><div class="go-sr"></div></div>
+  <svg class="gob" viewBox="0 0 510 510"></svg>
+  <svg class="go2" viewBox="0 0 1600 900"></svg>
+  <div class="go-cnt">move 1</div>
+  <div class="go-37 mk">Move 37: a 1 in 10,000 chance a human would play it.</div>
+  <div class="go-end mk">Lee Sedol resigns after move 211. AlphaGo wins the match 4 to 1.</div>
+  <aside class="notes">
+    About 1:40. Seoul, 10 March 2016, game 2 of five: AlphaGo plays Black against Lee Sedol, one of the strongest players of the time. The board is the real game record.
+    Move 37 (P10, a fifth-line shoulder hit): AlphaGo's own policy network put the chance a human would play it at about 1 in 10,000 (DeepMind). Press reports say commentators were baffled at first (secondary sources only, so it is not on screen); DeepMind calls it "pivotal and creative".
+    [click] (break) The rest of the game plays out. Lee Sedol resigns after move 211; AlphaGo wins the series four games to one.
+    [click] (break) How it learned (Silver et al., Nature 2016): a 13-layer policy network trained on about 30 million positions from expert games on the KGS server, learning which of the 361 points
+    an expert would play; a value network that predicts the winner from a position; and a tree search that looks ahead only along the moves the policy network rates, scoring where they lead.
+    The search tree on screen is a sketch, not AlphaGo's real search. Sources: SOURCES.md #2016.
+  </aside>
+</section>
+
+<!-- 10 · 2020 · 1:00 -->
+<section data-year="2020" data-year-from="2016" data-anim="protein" data-min="5.4" data-background-color="#0A0A0A">
+  <div class="sub mk" data-step="0" data-delay=".3">a protein's shape, predicted from its sequence</div>
+  <div class="seq seq10" data-step="0" data-delay=".6"><span data-type="0" data-delay=".7" data-dur="1.4">MVLSPADKTNVKAAWGKVGAHAGEYGAEALERMFLSFPTTKTYFPHFDLSHGSAQVKGHGKKVADALTNAVAHVDDMPNALSALSDLHAHKLRVDPVNFKLLSHCLLVTLAAHLPAEFTPAVHASLDKFLASVSTVLTSKYR</span></div>
+  <div class="protbox" style="left:60px;top:170px;width:1480px;height:540px"></div>
+  <div class="afleg" data-step="0" data-delay="4.6"><b>AlphaFold DB · model confidence</b><span><i style="background:#0053D6"></i>very high</span><span><i style="background:#65CBF3"></i>confident</span><span><i style="background:#FFDB13"></i>low</span><span><i style="background:#FF7D45"></i>very low</span></div>
+  <div class="afname" data-step="0" data-delay="4.6">Model: AlphaFold DB, AF-P69905-F1 · CC BY 4.0</div>
+  <aside class="notes">
+    About 1:00. Model: human haemoglobin, alpha chain, from AlphaFold DB (CC BY 4.0).
+    A sequence goes in (the real 142 amino acids of human haemoglobin's alpha chain, UniProt P69905); a 3D shape comes out.
+    The shape is AlphaFold DB's own prediction for it (model v6; CC BY 4.0; Jumper et al., Nature 2021, and Varadi et al., NAR 2024), coloured the way AlphaFold colours its models:
+    by its per-residue confidence. Almost all of this one is dark blue, very high. Drag the model to turn it (the arrow keys still move on).
+    CASP14, November 2020: AlphaFold2's accuracy was "competitive with experimental structures in a majority of cases" (Jumper et al. 2021); the CASP organisers wrote of
+    "a solution to the classical protein-folding problem, at least for single proteins" (Kryshtafovych et al., Proteins 2021); John Moult: "In some sense the problem is solved." Sources: SOURCES.md #2020.
+  </aside>
+</section>
+
+<!-- 11 · 2022 · 1:30, one break -->
+<section data-year="2022" data-year-pins="2022,2023,2024,2025,2026" data-year-from="2020" data-anim="chat22" data-min="9,7.6,6.6,6.8,10.6,3" data-background-color="#0A0A0A">
+  <svg class="lgc" viewBox="0 0 1600 900"></svg>
+  <div class="lg txt" style="left:400px;top:148px"><span>ChatGPT</span></div>
+  <div class="lg txt" style="left:400px;top:258px"><span>Perplexity</span></div>
+  <div class="lg txt" style="left:400px;top:368px"><span>Claude</span></div>
+  <div class="lg txt lg-gem" style="left:400px;top:478px"><span class="n1">Bard</span><span class="n2">Gemini</span></div>
+  <div class="lg txt" style="left:400px;top:588px"><span>Le Chat</span></div>
+  <div class="lg txt lg-wide" style="left:400px;top:698px"><span>DeepSeek</span></div>
+  <div class="c22"><b>0</b><span>users in two months</span><i>estimate (UBS)</i></div>
+  <div class="cons">
+    <div class="cons-bg"></div>
+    <div class="mod" style="left:330px;top:230px"><b>&gt;_</b><span>terminal</span></div>
+    <div class="mod" style="left:330px;top:470px"><b>{ }</b><span>code that runs</span></div>
+    <div class="mod" style="left:990px;top:230px"><b><svg class="sym" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM8 10h8M8 14h8M8 18h5"/></svg></b><span>your files</span></div>
+    <div class="mod" style="left:990px;top:470px"><b><svg class="sym" viewBox="0 0 72 24" style="width:3em"><circle cx="12" cy="12" r="8"/><circle cx="36" cy="12" r="8"/><circle cx="60" cy="12" r="8"/></svg></b><span>agents</span></div>
+    <div class="mod" style="left:660px;top:640px;width:280px;height:110px"><b><svg class="sym" viewBox="0 0 24 24"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg></b><span>API</span></div>
+    <div class="hand" style="left:60px;top:250px">build</div>
+    <div class="hand" style="left:60px;top:250px">code in a terminal</div>
+    <div class="hand" style="left:60px;top:250px">run an analysis</div>
+  </div>
+  <div class="cw panel" style="left:760px;top:170px;width:600px;height:600px">
+    <div class="phd">chat</div>
+    <div class="bub me cw-q" style="left:110px;top:70px;width:380px">Can you help me organize my notes for a paper?</div>
+    <div class="cw-st" style="left:300px;top:226px"></div>
+    <div class="dots cw-dots" style="left:30px;top:276px"><span data-loop="blink" data-loop-dur=".45"><i></i><i></i><i></i></span></div>
+    <div class="bub ai cw-r" style="left:30px;top:276px;width:460px">Sure! Paste them in and I'll sort them into sections: background, methods, results, open questions.</div>
+  </div>
+  <div class="mk cons-cap">Most of it sits outside the chat window.</div>
+  <div class="wc"></div>
+  <aside class="notes">
+    About 2:30. One chat window, one question, five years. The interface is a schematic, not a screenshot. Products appear by name only, never as logos.
+    2022 (arrival): ChatGPT, 30 Nov 2022, on a GPT-3.5 model, text only. It answers fast and sounds sure; the reference it cites does not exist (invented for this schematic):
+    it predicts likely text and doesn't check it. About 100 million users in two months: a UBS estimate from Similarweb data (Reuters, 2 Feb 2023). Perplexity launched 7 Dec 2022.
+    [click] 2023: GPT-4 (14 Mar); plugins and browsing (23 Mar); Code Interpreter for Plus users (6 Jul); image input (25 Sep); custom GPTs (6 Nov). Bard opened 21 Mar;
+    Claude was for businesses from 14 Mar and opened to the public as claude.ai on 11 Jul.
+    [click] 2024: Bard became Gemini (8 Feb); Le Chat beta (26 Feb). GPT-4o, real-time voice, about 320 ms on average (13 May); o1 thinks before it answers (12 Sep);
+    ChatGPT search with cited sources (31 Oct).
+    [click] 2025: the DeepSeek app reached #1 on the US App Store (27 Jan); deep research (Feb); memory that draws on past chats (10 Apr); Claude Code GA (May);
+    ChatGPT agent (Jul); GPT-5, one system with a router that picks a fast or a thinking model (7 Aug).
+    [click] 2026: Cowork (12 Jan); the Codex app (2 Feb); ChatGPT Work and the new desktop app (9 Jul); Claude Opus 5.5 (22 Sep), GPT-6 in ChatGPT (7 Oct),
+    Gemini 4 Argon in the Gemini app (13 Oct). The view pulls back: the chat window is one small panel of what these labs ship. Terminals, code that runs, your files,
+    agents and the API only switch on when you build something, work in a terminal or run a real analysis.
+    [click] (break) And the words nobody has explained yet pile up. The next slide opens every one of them.
+    Sources: SOURCES.md #chat-2022-26.
+  </aside>
+</section>
+
+
+
+<!-- ============ NOW ============ -->
+
+<!-- 12 · the vocabulary globe · open, presenter-led -->
+<section data-anim="explorer" data-noclick data-background-color="#0A0A0A">
+  <div class="glossary"></div>
+  <aside class="notes">
+    Open-ended, for the live demo and discussion. The words gather from the centre into a slowly turning globe, coloured by kind.
+    Click a word: the globe turns it to the front, its linked words gather in a ring around it, and the panel gives a plain definition with a looping diagram.
+    Click a linked word in the panel to follow the thread. Click empty space or press Escape to close it. Drag to spin the globe (when no word is open); a drag never selects or advances.
+    On this slide a click selects a word; use the arrow keys or the clicker to move on.
+    Dates in definitions: transformer 2017 (Vaswani et al.), MCP November 2024 (Anthropic), "vibe coding" February 2025 (Karpathy). SOURCES.md, vocabulary.
+  </aside>
+</section>
+
+<!-- 13 · how long a task AI can finish · 1:30, one break -->
+<section data-anim="arc" data-min="9.6,5" data-background-color="#0A0A0A">
+  <h1 class="mk tl13h">How long a task can a model finish on its own?</h1>
+  <svg class="tl13" viewBox="0 0 1600 900"></svg>
+  <aside class="notes">
+    The y-axis is the length of a task in an expert's time that the model finishes half the time (METR's 50% time horizon). Data: METR.
+    About 1:30. The question is how much work a model can take on by itself. METR measures the "50% time horizon": the length of task, in the time a human expert needs, that a model completes half the time.
+    Log scale, so each gridline step is many times longer. Time before 2024 is squeezed (the // mark).
+    Frontier line: GPT-2 (Feb 2019, about 3 seconds), GPT-3, GPT-3.5, GPT-4 (Mar 2023, 4 minutes) from METR Time Horizon 1.1 (CC BY 4.0, metr.org/time-horizons, page dated 8 Sep 2026);
+    GPT-4o (7 minutes) onward from METR's Q4 2026 capability update, 20 Nov 2026 (Time Horizon 1.1 and 2 pooled): GPT-5 3.0 h (Aug 2025), Claude Opus 4.7 8.4 h (Apr 2026, first past a working day),
+    Claude Fable 5 15.6 h, GPT-6 Astra about 40 h (Sep 2026; 95% interval 13 to 2,645 h). METR's doubling time: about 3.6 months.
+    Grey dots, other popular models: open-weight DeepSeek-R1, Qwen 2.5 72B, gpt-oss-120b, Kimi K2 Thinking, and Grok 4 and Gemini 2.5 Pro, from METR's 2025 suite (TH1.0);
+    Gemini 3 Pro and 3.1 Pro from TH1.1; GPT-5.4 and GPT-5.6 Sol from the Q4 2026 update. The suites differ, so read these as rough positions.
+    Above about 16 hours METR says its own measurements get unreliable; the intervals are huge. Model makers are marked by their initial in the dot (O, A, G); names are text, never logos.
+    [click] Zoom into 2025 and 2026, with results on their dates: Google AI co-scientist (19 Feb 2025); IMO gold, officially graded 35/42 (Gemini Deep Think, 21 Jul 2025);
+    Claude for Life Sciences (20 Oct 2025); GPT-Rosalind for biology (16 Apr 2026); Anthropic AI for Science adds 20 institutions including NSF, the Crick and EMBL (28 Oct 2026);
+    1,000 Claude Fable 5.2 agents formalise Fermat's Last Theorem in Lean in 30 hours (9 Nov 2026, Anthropic's own launch claim). Sources: SOURCES.md #now, #metr.
+  </aside>
+</section>
+
+<!-- 14 · one request, many agents · 2:00, no clicks -->
+<section data-anim="swarm" data-min="14" data-background-color="#0A0A0A">
+  <div class="sw-ask" data-step="0" data-delay=".2"><span data-type="0" data-delay=".5" data-dur="4.6">Find relevant peer-review published growth curves for our strain between 20-40 C, clean the data, build the repository, fit the model in R, make the scripts idempotent and modular, and draft figure 2 for a journal ready submission.</span></div>
+  <svg class="sw-net" viewBox="0 0 1600 900"></svg>
+  <aside class="notes">
+    About 2:00. One request, typed once. [plays] It splits into subagents, each in its own context window: search, read, check citations, fetch the data, clean it,
+    set up the repository, fit the model in R, make the scripts modular and safe to re-run, draft the figure. One citation comes back flagged by the checker. The pieces come back together as a draft Figure 2.
+    The request is ours, written for this talk; the workflow is what deep-research and coding agents do today
+    (Anthropic's multi-agent research system, 13 Jun 2025; Claude Fable 5.2 coordinated over 1,000 subagents for eight days, 9 Nov 2026, Anthropic's own launch claim).
+    Citations, measured: fabricated references 55% for GPT-3.5 and 18% for GPT-4 (Walters & Wilder, 7 Sep 2023); across 26 models on biomedical references,
+    the best still fabricated 10.2% and declined about half the prompts (arXiv 2609.14988, 14 Sep 2026). That is why the checker is in the loop. Sources: SOURCES.md #now.
+  </aside>
+</section>
+
+
+
+<!-- 15 · the montage · 0:30 or longer, presenter-led -->
+<section data-anim="montage" data-noclick data-background-color="#0A0A0A">
+  <div class="mt-wall"></div>
+  <div class="mt-dim"></div>
+  <div class="mt-x"><div class="mt-d"></div><div class="mt-t"></div><div class="mt-c"></div></div>
+  <aside class="notes">
+    About 0:30, or longer if the room wants it. A wall of dated events, all on screen at once: nobody reads them all, and that is the point.
+    Click a tile to bring it up large; click again (or Esc) to put it back. The arrow keys move on. Good ones to open: the Arup deepfake,
+    the Doomsday Clock, 1 in 277 papers, and Nvidia's $491 billion day. Each card is a dated event, in date order; the creatures are decoration.
+    Sources: SOURCES.md #montage.
+  </aside>
+</section>
+
+<!-- 16 · quote: RAM · 0:40 -->
+<section data-anim="ramq" data-background-color="#0A0A0A">
+  <figure class="qfig" style="left:110px;top:64px;width:1380px"><blockquote class="qt qt3">The reason why RAM has become 4x more expensive is that a huge amount of RAM that has not yet been produced was purchased with non-existent money to be installed in GPUs that also have not yet been produced, in order to place them in data centers that have not yet been built, powered by infrastructure that may never appear, to satisfy demand that does not actually exist and to obtain profit that is mathematically impossible.</blockquote><figcaption class="qsrc">— a quote that went round in 2026, author unknown</figcaption></figure>
+  <svg class="road" viewBox="0 0 1600 900"></svg>
+  <aside class="notes">
+    Click-driven: arrival lights RAM; each click moves the arrow one stop and lights its words (six clicks: money, GPUs, data centers, power, demand, profit).
+    About 0:40. A quote that went round in 2026, author unknown. Read it as a quote, not as a finding. The road below is a sketch: each stop is a ghost building in dashed outline because, per the quote, none of it exists yet.
+    What DRAM prices did: TrendForce reports contract prices up 93-98% quarter on quarter in Q1 2026 (1 Jun 2026), forecasts another 58-63% for Q2,
+    and 10-15% for Q4 (30 Sep 2026). Compounded, about 4x for contract prices over 2026, partly forecast; retail prices are a different series.
+    On the money: IMF counts 14 circular AI deals, about $300B equity and $650B debt for $1.4T of revenue commitments (13 Oct 2026). SOURCES.md #quotes.
+  </aside>
+</section>
+
+<!-- 17 · quote: the race · 0:40 -->
+<section data-anim="raceq" data-background-color="#0A0A0A">
+  <figure class="qfig" style="left:130px;top:64px;width:1340px"><blockquote class="qt qt3 qt18">Global superpowers are currently in a race for superhuman intelligence to become the Super Power of the World. At the finish line there is no podium for second place, and no leash for first.</blockquote><figcaption class="qsrc">— a quote, author unknown</figcaption></figure>
+  <svg class="race race3" viewBox="0 0 1600 900"></svg>
+  <aside class="notes">
+    About 0:50. A quote, author unknown.
+    Click 0, private money: each country's private AI investment per year on one shared scale, AI Index 2026 (Quid data): US $285.9bn and China $12.4bn in 2025; China peaked at $25.9bn in 2021.
+    [click] Public money, 2025, hatched on top. US: federal AI R&D about $4.2bn in FY2025 (NITRD AI R&D supplement, May 2026; summed from its table rows; R&D only, not procurement).
+    China: $16.8bn to $36.4bn of direct government AI spending in 2025, an estimate by OpenAI, which is an interested party. For a sceptic: CSET's independent estimate of China's public AI R&D was $2.0bn to $8.4bn for 2018, very low certainty, and it found the state was not putting in "tens of billions" a year; nothing independent is more recent.
+    So in China the state puts in more than private investors; in the US it is the other way round. Different definitions: read the two caps as orders of magnitude.
+    [click] What the labs are worth, latest reported figure by 10 Dec 2026, one scale (the header says so; the bases differ, so say them if asked): Anthropic about $1.63tn market value (Nasdaq, 3 Dec 2026; listed 18-19 Nov);
+    OpenAI $852bn post-money (31 Mar 2026); xAI $250bn, its value in the SpaceX merger (Feb 2026); DeepSeek over 350bn yuan, about $52bn (Caixin, 16 Jul 2026);
+    Moonshot AI $35bn (Bloomberg via TechNode, 30 Jul 2026); MiniMax about $13.7bn (first-day close, Hong Kong, 9 Jan 2026); Zhipu about $7.1bn (Hong Kong debut, 8 Jan 2026).
+    No verified current market value for MiniMax or Zhipu, hence January. Mistral (EU) about $24bn, Sep 2026. Market values and private rounds are different measures.
+    Policy, for questions: Stargate, "$500 billion over the next four years" (21 Jan 2025); China's "AI+" plan, over 70% uptake of AI agents and devices by 2027 (27 Aug 2025);
+    a US order telling agencies to say "Super Intelligence" (29 Sep 2026); Amodei, "a country of geniuses in the data center in one to two years" (13 Feb 2026).
+    Sources: SOURCES.md #race-2025, #quotes.
+  </aside>
+</section>
+
+
+
+
+
+<!-- 18 · close: the lightning network, AI RECAPPED -->
+<section data-anim="close" data-background-color="#0A0A0A">
+  <div class="nodes"></div>
+  <div class="chatbar" style="top:700px"><span class="cb-txt"></span><span class="cb-caret" data-loop="blink" data-loop-dur=".5">|</span><span class="cb-send">↑</span></div>
+  <h1 class="mh wide closet">AI RECAPPED</h1>
+  <aside class="notes">About 0:40. The chat bar from the start, asked for something bigger. Stop on the title for questions.</aside>
+</section>
+</div></div>
+<script src="vendor/reveal/reveal.js"></script>
+<script src="vendor/reveal/plugin/notes/notes.js"></script>
+<script src="vendor/gsap/gsap.min.js"></script>
+<script src="vendor/three/three.js"></script>
+<script src="engine/core.js"></script>
+<script src="engine/deck.js"></script>
+<script src="modules/brain/module.js"></script>
+<script src="modules/year-rail/module.js"></script>
+<script src="modules/node-field/module.js"></script>
+<script src="modules/protein/module.js"></script>
+<script src="modules/glossary/module.js"></script>
+<script src="modules/timelapse/module.js"></script>
+<script src="js/terms.js"></script>
+<script src="js/recap.js"></script>
+<script src="js/glossary.js"></script>
+<script src="js/now.js"></script>
+<script src="js/opening.js"></script>
+<script src="js/history.js"></script>
+<script src="js/history2.js"></script>
+<script src="data/af-p69905.pdb.js"></script>
+<script src="js/protein.js"></script>
+<script>DECK.init();</script>
+</body>
+</html>

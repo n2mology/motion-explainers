@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A canvas, one frame at a time</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="css/canvas.css">
+</head>
+<body>
+<!--
+  The canvas template that `npm run new <name> -- --format canvas` copies: one large stage that a camera moves over.
+  Each <section> is a frame, a 1600 x 900 card placed at data-x, data-y (its top-left on the stage, in px) and drawn
+  data-scale times its size (default 1; 0.2 is a detail the camera zooms into). Frames play in page order; each has
+  its own builds, with the same attributes as a deck: data-step / data-pop / data-draw / data-grow / data-count /
+  data-dim / data-wipe / data-type = the click that reveals it (0 = the arrival). Ambient motion: data-loop.
+  Custom scenes: data-anim + js/scenes.js. Speaker notes: <aside class="notes">.
+-->
+<div class="canvas-view"><main class="canvas">
+
+<!-- 1. Title -->
+<section data-x="0" data-y="0">
+  <div class="frame-text solo">
+    <p class="kicker" data-step="0">Template · canvas</p>
+    <h1 data-step="0" data-delay="0.2">A canvas, one frame at a time</h1>
+    <p class="lede" data-step="0" data-delay="0.5">One large stage. The camera moves from frame to frame, and each frame builds as it would on a slide.</p>
+    <p class="hint" data-step="0" data-delay="0.8">Click or press <kbd>→</kbd> to go on. Drag to look around, and press <kbd>Esc</kbd> for the whole map.</p>
+  </div>
+  <aside class="notes">The title frame. Its text arrives as the canvas opens. Replace it with your own.</aside>
+</section>
+
+<!-- 2. Declarative builds, one per click; the last one marks a detail to zoom into -->
+<section data-x="1900" data-y="120" data-min="0.8,0.8,0.8,0.8,0.8">
+  <div class="frame-text">
+    <p class="kicker">Builds</p>
+    <h2>Each click is one build</h2>
+    <p>A frame builds as a slide does. When its last build has played, the next click moves the camera on.</p>
+  </div>
+  <svg class="fig" viewBox="0 0 900 900" role="img" aria-label="Schematic bar chart that gains one bar per click">
+    <path d="M60 330 V760 H860" class="ink" data-draw="0"/>
+    <text x="60" y="815" class="fig-small" data-step="0" data-delay="0.4">Schematic, no data</text>
+    <rect x="110" y="560" width="190" height="200" rx="6" class="fill-tint" data-grow="1"/>
+    <rect x="360" y="460" width="190" height="300" rx="6" class="fill-accent" data-grow="2"/>
+    <rect x="610" y="350" width="190" height="410" rx="6" class="fill-accent-2" data-grow="3"/>
+  </svg>
+  <svg class="lookbox" width="340" height="200" viewBox="0 0 340 200" aria-hidden="true">
+    <rect x="2" y="2" width="336" height="196" rx="8" class="ink-dash" data-draw="4"/>
+  </svg>
+  <aside class="notes">Four builds: the axes arrive, three bars grow, and a dashed box marks the detail frame. The next click zooms into it.</aside>
+</section>
+
+<!-- 3. A detail: a frame drawn at a fifth of its size inside frame 2's box -->
+<section class="detail" data-x="3080" data-y="210" data-scale="0.2" data-min="0.8,0.8">
+  <div class="frame-text solo">
+    <p class="kicker" data-step="0">Detail</p>
+    <h2>A frame inside a frame</h2>
+    <p data-step="0" data-delay="0.3"><code>data-scale="0.2"</code> draws this frame at a fifth of its size, so the camera zooms in to read it. Its text is still 24px or larger once it fills the screen.</p>
+    <p data-step="1">Drag to pan away, or scroll to zoom out. The next click brings the camera back and plays on.</p>
+  </div>
+  <aside class="notes">A detail frame has no card of its own (class="detail"). Its title shows small inside frame 2 before the camera arrives.</aside>
+</section>
+
+<!-- 4. A custom scene (js/scenes.js) -->
+<section data-x="300" data-y="1300" data-anim="rings" data-min="0.8,0.9,0.9,0.9">
+  <div class="frame-text">
+    <p class="kicker">Scenes</p>
+    <h2>Or write a scene of your own</h2>
+    <p>This one is in <code>js/scenes.js</code>. The same scene would run in a deck or a guide, one click per ring.</p>
+  </div>
+  <svg class="fig" viewBox="0 0 900 900" role="img" aria-label="Three rings spreading from a pulsing dot">
+    <circle class="ring ink" cx="450" cy="450" r="140"/>
+    <circle class="ring ink" cx="450" cy="450" r="240"/>
+    <circle class="ring ink" cx="450" cy="450" r="340"/>
+    <g data-pop="0"><circle cx="450" cy="450" r="46" class="fill-accent" data-loop="pulse"/></g>
+    <text x="450" y="292" text-anchor="middle" class="fig-small" data-step="1">s1</text>
+    <text x="450" y="192" text-anchor="middle" class="fig-small" data-step="2">s2</text>
+    <text x="450" y="92" text-anchor="middle" class="fig-small" data-step="3">s3</text>
+  </svg>
+  <aside class="notes">The rings scene uses DECK.auto and DECK.at, as deck scenes do. The dot's pulse is ambient motion: it runs while the frame is the current one.</aside>
+</section>
+
+<!-- 5. The map -->
+<section data-x="2300" data-y="1350">
+  <div class="frame-text solo">
+    <p class="kicker">The map</p>
+    <h2>Every frame, from anywhere</h2>
+    <p data-step="0" data-delay="0.3">Press <kbd>Esc</kbd> to see the whole canvas. Click a frame to go there, or press <kbd>Esc</kbd> again to come back.</p>
+    <p data-step="0" data-delay="0.6">Frames you have passed show finished; frames ahead wait for the camera.</p>
+    <p data-step="1">Print it (<code>npm run pdf</code>) and each frame is one page, every build finished.</p>
+  </div>
+  <aside class="notes">Frames play in page order, wherever they sit on the stage. Move one by changing its data-x and data-y.</aside>
+</section>
+
+</main></div>
+<script src="vendor/gsap/gsap.min.js"></script>
+<script src="engine/core.js"></script>
+<script src="engine/canvas.js"></script>
+<script src="js/scenes.js"></script>
+<script>DECK.init();</script>
+</body>
+</html>

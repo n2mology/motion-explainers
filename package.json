@@ -1,0 +1,35 @@
+{
+  "name": "motion-explainers",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Make animated explainers (click-by-click decks, and later canvases and scrolling guides) in the browser with a coding agent or by hand.",
+  "license": "MIT",
+  "scripts": {
+    "postinstall": "node tools/setup.cjs",
+    "new": "node tools/new.cjs",
+    "dev": "node tools/dev.cjs",
+    "serve": "node tools/dev.cjs",
+    "check": "node tools/check.cjs",
+    "shot": "node tools/shot.cjs",
+    "compare": "node tools/compare.cjs",
+    "lint": "node tools/lint.cjs",
+    "fonts": "node tools/fonts.cjs",
+    "assets": "node tools/assets.cjs",
+    "pdf": "node tools/pdf.cjs",
+    "share": "node tools/share.cjs",
+    "open": "node tools/open.cjs",
+    "upgrade": "node tools/upgrade.cjs",
+    "scrub": "node tools/scrub.cjs",
+    "site": "node tools/site.cjs",
+    "test": "node tools/check.cjs demo"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "gsap": "3.13.0",
+    "playwright-core": "1.52.0",
+    "reveal.js": "5.2.1",
+    "three": "0.169.0"
+  }
+}

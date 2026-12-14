@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<link rel="stylesheet" href="vendor/reveal/reset.css"><link rel="stylesheet" href="vendor/reveal/reveal.css">
+<style>.reveal section{font:40px sans-serif} #drag{width:300px;height:300px;background:#ccc}</style></head>
+<body><div class="reveal"><div class="slides">
+<section id="A"><p id="a0" data-step="0" data-dur="1.5">A finished</p></section>
+<section id="B" data-noclick><p data-step="0">B0</p><p data-step="1">B1</p></section>
+<section id="C" data-auto="0.2"><p data-step="0">C0</p><p data-step="1">C1</p><p data-step="2">C2</p></section>
+<section id="D"><div id="drag" data-step="0"></div><p data-step="1">D1</p></section>
+<!-- E: what check reads on a slide with boxes that clip (tools/lib/inspect.cjs). -->
+<section id="E" style="height:900px">
+<div style="position:absolute;left:0;top:0;width:1600px;height:900px;overflow:hidden">
+<p style="position:absolute;left:1400px;top:60px;margin:0;font-size:30px;white-space:nowrap">E off past the stage edge</p>
+<div style="position:absolute;left:100px;top:300px;width:600px;height:18px;overflow:hidden"><p style="margin:0;font-size:30px;line-height:36px">E cut in half</p></div>
+<div style="position:absolute;left:100px;top:500px;width:600px;height:40px;overflow:hidden"><p style="margin:-200px 0 0;font-size:30px;line-height:36px">E scrolled away</p><p style="margin:164px 0 0;font-size:30px;line-height:36px">E whole line</p></div>
+</div></section>
+</div></div>
+<script src="vendor/reveal/reveal.js"></script><script src="vendor/reveal/plugin/notes/notes.js"></script>
+<script src="vendor/gsap/gsap.min.js"></script><script src="engine/core.js"></script><script src="engine/deck.js"></script>
+<script>
+window.P = { moves: 0, enters: [], leaves: [] };
+const D = document.getElementById('D');
+DECK.drag(document.getElementById('drag'), { onMove: (dx) => { P.moves++; P.dx = (P.dx || 0) + dx; }, inertia: true });
+['A','B','C','D'].forEach((id) => { const s = document.getElementById(id); DECK.onEnter(s, () => P.enters.push(id)); DECK.onLeave(s, () => P.leaves.push(id)); });
+DECK.init();
+</script></body></html>

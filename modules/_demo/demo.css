@@ -1,0 +1,6 @@
+/* Shared page for module demos: a dark 1600x900 stage scaled to the window, and one line of help under it. */
+html, body { margin: 0; height: 100%; background: #0b0f17; color: #e9eef7; font-family: Inter, system-ui, sans-serif; overflow: hidden; }
+.demo-stage { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; background: #0f1522; overflow: hidden; }
+.demo-bar { position: fixed; left: 0; right: 0; bottom: 0; height: 48px; margin: 0; padding: 0 20px; display: flex; gap: 24px; align-items: center;
+  font-size: 22px; color: #9aa7bd; background: #0b0f17; }
+.demo-bar b { color: #e9eef7; font-weight: 600; }

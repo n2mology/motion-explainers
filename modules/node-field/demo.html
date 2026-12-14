@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Module demo: node-field</title>
+<link rel="stylesheet" href="../_demo/vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../_demo/demo.css">
+<style>
+  .node-field-demo-card { position: absolute; left: 500px; top: 360px; width: 600px; padding: 36px 40px; border-radius: 16px;
+    background: rgba(15, 21, 34, 0.85); border: 2px solid #2a3550; font-size: 34px; font-weight: 600; text-align: center; }
+</style>
+</head>
+<body>
+<div class="demo-stage"></div>
+<p class="demo-bar"><b>node-field</b><span class="demo-step"></span><span>click or → for the next step, ← to go back</span></p>
+<script src="../_demo/vendor/gsap/gsap.min.js"></script>
+<script src="../../engine/core.js"></script>
+<script src="../_demo/host.js"></script>
+<script src="module.js"></script>
+<script>
+DEMO.run((el) => {
+  const m = MODULES['node-field'](el, { density: 0.8, linkDistance: 150, seed: 3 });
+  const card = document.createElement('div');
+  card.className = 'node-field-demo-card';
+  card.textContent = 'Content sits on top of the field';
+  el.appendChild(card);
+  return m;
+});
+</script>
+</body>
+</html>

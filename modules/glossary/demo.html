@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Module demo: glossary</title>
+<link rel="stylesheet" href="../_demo/vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../_demo/demo.css">
+</head>
+<body>
+<div class="demo-stage"></div>
+<p class="demo-bar"><b>glossary</b><span class="demo-step"></span><span>sample data · click a term, Esc or empty space closes, drag to spin</span></p>
+<script src="../_demo/vendor/gsap/gsap.min.js"></script>
+<script src="../../engine/core.js"></script>
+<script src="../_demo/host.js"></script>
+<script src="module.js"></script>
+<script>DEMO.run((el) => MODULES.glossary(el, { spin: 0.12, tilt: -0.25 }));</script>
+</body>
+</html>

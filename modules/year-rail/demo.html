@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Module demo: year-rail</title>
+<link rel="stylesheet" href="../_demo/vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../_demo/demo.css">
+</head>
+<body>
+<div class="demo-stage"></div>
+<p class="demo-bar"><b>year-rail</b><span class="demo-step"></span><span>sample data</span><span>click or → for the next step, ← to go back</span></p>
+<script src="../_demo/vendor/gsap/gsap.min.js"></script>
+<script src="../../engine/core.js"></script>
+<script src="../_demo/host.js"></script>
+<script src="module.js"></script>
+<script>
+DEMO.run((el) => MODULES['year-rail'](el, {
+  range: [1850, 2000],
+  startYear: 1850,
+  pins: [
+    { year: 1871, label: 'first survey' },
+    { year: 1924, label: 'second survey' },
+    { year: 1966, label: 'third survey' },
+    { year: 1993, label: 'fourth survey' },
+  ],
+  at: 470,
+}));
+</script>
+</body>
+</html>

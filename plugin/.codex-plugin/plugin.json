@@ -1,0 +1,8 @@
+{
+  "name": "motion-explainers",
+  "version": "0.1.0",
+  "description": "Gets the motion-explainers starter into a folder you name, then hands over to its START.md.",
+  "license": "MIT",
+  "keywords": ["presentation", "explainer", "animation", "slides"],
+  "skills": "./skills/"
+}
