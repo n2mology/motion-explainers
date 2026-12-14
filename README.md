@@ -4,6 +4,8 @@
 
 Make **explainers that move**: talks and decks where each click builds the next piece of an idea, and the motion shows how the subject works. They run in your web browser, work offline, export to PDF, and travel as a single HTML file.
 
+To see what you can make, open the examples on the [Motion Explainers site](https://n2mology.github.io/motion-explainers/). Each one was made with this starter and a coding agent, and it plays in your browser.
+
 ![Four slides from the demo deck "Using AI for Science", in three different styles](docs/demo.jpg)
 
 *Slides from the demo deck "Using AI for Science", which comes with the starter.*
