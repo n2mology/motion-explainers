@@ -173,7 +173,7 @@ const page = (title, body) => `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:,">
+<link rel="icon" href="favicon.ico">
 <title>${esc(title)}</title>
 <style>${CSS}</style>
 </head>
@@ -232,7 +232,15 @@ main(async () => {
   fs.rmSync(SITE, { recursive: true, force: true });
   for (const d of ['showcase', 'img', 'fonts']) fs.mkdirSync(path.join(SITE, d), { recursive: true });
 
-  for (const sc of list) fs.copyFileSync(share(sc), path.join(SITE, 'showcase', sc.slug + '.html'));
+  // The site's pages show its own tab icon (docs/favicon.ico). The showcases keep theirs (none), so a project copied from
+  // one doesn't carry the site's icon; only the site's copy of each exported file points at it.
+  fs.copyFileSync(path.join(ROOT, 'docs', 'favicon.ico'), path.join(SITE, 'favicon.ico'));
+  const ICON = '<link rel="icon" href="../favicon.ico">';
+  for (const sc of list) {
+    const html = fs.readFileSync(share(sc), 'utf8');
+    const out = /<link rel="icon"[^>]*>/i.test(html) ? html.replace(/<link rel="icon"[^>]*>/i, ICON) : html.replace(/<head>/i, '<head>\n' + ICON);
+    fs.writeFileSync(path.join(SITE, 'showcase', sc.slug + '.html'), out);
+  }
 
   console.log('\nStills');
   const browser = await launch();
